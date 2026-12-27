@@ -183,7 +183,11 @@ function seed() {
 }
 
 /* ========= 4) data layer: نفس الواجهة للوضع التجريبي و Supabase ========= */
-let S = null, me = null, load = [], sb = null;
+let S = null, me = null, load = [], sb = null, recovering = false, linkExpired = false;
+function askNewPassword() {
+  if (!recovering || !me || $("#dlg").open) return;
+  dialog(`<form data-form="newpass"><h3>${t("اكتب كلمة مرور جديدة","Choose a new password")}</h3><div class="fields" style="margin-top:12px">${field(t("كلمة المرور الجديدة (8 أحرف على الأقل)","New password (8+ characters)"),"password","type=password required minlength=8 autocomplete=new-password")}${field(t("اكتبها مرة تانية","Repeat it"),"confirm","type=password required minlength=8 autocomplete=new-password")}</div><button class="btn">${t("حفظ","Save")}</button> ${closeBtn()}</form>`);
+}
 
 const demo = {
   db:null, session:null,
@@ -295,7 +299,11 @@ const demo = {
 const live = {
   async init() {
     await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"; s.onload = ok; s.onerror = () => no(new Error("supabase-js")); document.head.append(s); });
+    const fromLink = location.hash;
     sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+    if (/type=recovery/.test(fromLink)) recovering = true;
+    if (/error_code=/.test(fromLink)) linkExpired = true;
+    sb.auth.onAuthStateChange(ev => { if (ev === "PASSWORD_RECOVERY") { recovering = true; if (S) setTimeout(askNewPassword, 0); } });
   },
   async all(table) { let rows = [], from = 0; for (;;) { const {data, error} = await sb.from(table).select("*").order("id").range(from, from + 999); if (error) throw error; rows = rows.concat(data); if (data.length < 1000) return rows; from += 1000; } },
   async load() {
@@ -310,7 +318,7 @@ const live = {
     const counts = Object.fromEntries(l.data.map(r => [r.slot_id + "|" + r.date, r.booked]));
     return {state, me: state.profiles.find(p => p.id === session?.user.id) || null, load:counts};
   },
-  async signUp(email, password, meta) { const {data, error} = await sb.auth.signUp({email, password, options:{data:meta, emailRedirectTo:location.href.split("#")[0]}}); if (error) throw error; return !!data.session; },
+  async signUp(email, password, meta) { const {data, error} = await sb.auth.signUp({email, password, options:{data:meta, emailRedirectTo:location.origin + location.pathname}}); if (error) throw error; return !!data.session; },
   async signIn(email, password) { const {error} = await sb.auth.signInWithPassword({email, password}); if (error) throw error; },
   async signOut() { await sb.auth.signOut(); },
   async save(table, row) {
@@ -585,12 +593,18 @@ async function payOnline(id) {
 document.addEventListener("submit", async e => {
   const f = e.target.closest("[data-form]"); if (!f) return; e.preventDefault();
   const kind = f.dataset.form, o = Object.fromEntries(new FormData(f)), btn = f.querySelector("button:not([type=button])");
-  for (const k in o) if (k !== "password") o[k] = o[k].trim();
+  for (const k in o) if (k !== "password" && k !== "confirm") o[k] = o[k].trim();
   if (o.full_name !== undefined && o.full_name.length < 3) return toast(t("اكتب الاسم كاملًا","Enter your full name"), true);
   if (kind === "register") {
     if (!checkPhones(o)) return; const {email, password, ...meta} = o; let session;
     const ok = await act(async () => { session = await api.signUp(email.toLowerCase(), password, meta); }, "", btn);
     if (ok) { if (session) { toast(t("تم إنشاء حسابك","Account created")); location.hash = "#/dashboard"; } else { toast(t("افتح بريدك لتأكيد الحساب ثم سجّل الدخول","Check your email to confirm, then sign in")); location.hash = "#/login"; } }
+  }
+  if (kind === "newpass") {
+    if (o.password !== o.confirm) return toast(t("كلمتا المرور غير متطابقتين","Passwords do not match"), true);
+    btn.disabled = true; const {error} = await sb.auth.updateUser({password:o.password}); btn.disabled = false;
+    if (error) return toast(errText(error), true);
+    recovering = false; $("#dlg").close(); toast(t("تم تغيير كلمة المرور","Password changed")); location.hash = "#/dashboard";
   }
   if (kind === "login" && await act(() => api.signIn(o.email.toLowerCase(), o.password), t("أهلًا بك","Welcome"), btn)) location.hash = me?.role === "admin" ? "#/admin" : "#/dashboard";
   if (kind === "profile" && checkPhones(o)) act(() => api.save("profiles", {...o, id:me.id}), t("تم الحفظ","Saved"), btn);
@@ -633,7 +647,7 @@ document.addEventListener("click", async e => {
   if (a === "lang") { lang = lang === "ar" ? "en" : "ar"; try { localStorage.setItem("cea_lang", lang); } catch {} render(); }
   if (a === "logout") { e.preventDefault(); await act(() => api.signOut()); location.hash = "#/home"; }
   if (a === "close") $("#dlg").close();
-  if (a === "reset") { const email = b.closest("form").email.value.trim(); if (!email) return toast(t("اكتب بريدك أولًا","Enter your email first"), true); const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo:location.href.split("#")[0]}); toast(error ? errText(error) : t("أرسلنا رابط الاستعادة","Reset link sent"), !!error); }
+  if (a === "reset") { const email = b.closest("form").email.value.trim(); if (!email) return toast(t("اكتب بريدك أولًا","Enter your email first"), true); const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo:location.origin + location.pathname}); toast(error ? errText(error) : t("أرسلنا رابط الاستعادة","Reset link sent"), !!error); }
   if (a === "kind") { const branchNow = document.querySelector('[name=branch][data-pick]').value; pick = {branch:branchNow, program:on("programs").find(p => !!p.is_private === !!b.dataset.private)?.id}; render(); }
   if (a === "bookgroup") { let n; act(async () => { n = await api.rpc("book_group", {p_sub:b.dataset.sub, p_days:b.dataset.days.split(",").map(Number), p_time:b.dataset.time}); }, "", b).then(ok => ok && toast(t(`تم حجز ${n} حصة ✅`, `${n} sessions booked ✅`))); }
   if (a === "book") act(() => api.rpc("book_session", {p_slot:b.dataset.slot, p_date:b.dataset.date, p_sub:b.dataset.sub}), t("تم تأكيد حجزك ✅","Booking confirmed ✅"), b);
@@ -666,7 +680,7 @@ document.addEventListener("change", e => {
 addEventListener("hashchange", () => { $("#dlg").close(); if (S) render(); });
 
 (async () => {
-  try { await api.init(); await refresh(); render(); if (!DEMO) sb.auth.onAuthStateChange((ev) => { if (ev === "PASSWORD_RECOVERY") setTimeout(async () => { const p = prompt(t("كلمة المرور الجديدة (8 أحرف على الأقل)","New password (8+ characters)")); if (p && p.length >= 8) { const {error} = await sb.auth.updateUser({password:p}); toast(error ? errText(error) : t("تم تغيير كلمة المرور","Password changed"), !!error); } }, 0); }); }
+  try { await api.init(); await refresh(); render(); askNewPassword(); if (linkExpired) toast(t("الرابط منتهي أو استُخدم من قبل. اطلب رابطًا جديدًا","This link expired or was already used. Request a new one"), true); }
   catch (e) { console.error(e); $("#app").innerHTML = `<div class="wrap" style="padding:60px 0"><div class="empty">${t("تعذر تحميل البيانات","Could not load data")}<br>${esc(e.message)}<br><button class="btn" onclick="location.reload()">${t("إعادة المحاولة","Retry")}</button></div></div>`; }
 })();
 </script>

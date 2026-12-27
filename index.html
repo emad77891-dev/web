@@ -430,24 +430,27 @@ const programsFor = packId => on("programs").filter(p => !!p.is_private === isPr
 const subState = s => s.status === "active" && (s.end_date < cairo().date || s.remaining < 1) ? "expired" : s.status;
 let pick = {};
 P.book = () => {
-  if (!me) return needLogin();
-  const branch = pick.branch || q.get("branch") || me.branch_id || on("branches")[0]?.id;
-  const program = pick.program || q.get("program") || me.program_id || on("programs")[0]?.id;
-  const subs = S.subscriptions.filter(s => s.user_id === me.id && subState(s) === "active" && s.branch_id === branch && s.program_id === program);
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem("cea_choice")) || {}; } catch {}
+  const known = (k, id) => on(k).some(x => x.id === id) ? id : null;
+  const branch = known("branches", pick.branch || q.get("branch") || saved.branch || me?.branch_id) || on("branches")[0]?.id;
+  const program = known("programs", pick.program || q.get("program") || saved.program || me?.program_id) || on("programs")[0]?.id;
+  const subs = S.subscriptions.filter(s => s.user_id === me?.id && subState(s) === "active" && s.branch_id === branch && s.program_id === program);
   const sub = subs.find(s => s.id === pick.sub) || subs[0];
-  const now = cairo(), group = pick.days || GROUPS()[0].k, wanted = group.split(",").map(Number);
+  const now = cairo(), group = pick.days || saved.days || GROUPS()[0].k, wanted = group.split(",").map(Number);
   const mine = sub ? S.bookings.filter(x => x.subscription_id === sub.id && x.status === "booked") : [];
   const need = sub ? sub.remaining - mine.length : 0;
   const slotsFor = on("slots").filter(x => x.branch_id === branch && forProgram(x, program) && wanted.includes(+x.weekday));
   const hours = [...new Set(slotsFor.map(x => hm(x.start_time)))].sort();
-  const hour = hours.includes(pick.hour) ? pick.hour : hours[0];
+  const hour = [pick.hour, saved.hour].find(h => hours.includes(h)) || hours[0];
+  try { localStorage.setItem("cea_choice", JSON.stringify({branch, program, days:group, hour})); } catch {}
   const plan = [];
   if (sub && hour) for (let d = sub.start_date > now.date ? sub.start_date : now.date; d <= sub.end_date && plan.length < need; d = addDays(d, 1)) {
     const x = slotsFor.find(k => +k.weekday === dow(d) && hm(k.start_time) === hour);
     if (!x || (d === now.date && hour <= now.time) || S.bookings.some(k => k.user_id === me.id && k.date === d && hm(k.start_time) === hour && k.status !== "cancelled") || (load[x.id+"|"+d] || 0) >= x.capacity) continue;
     plan.push(d);
   }
-  const body = !sub ? `<div class="empty">${t("لا يوجد اشتراك نشط لهذا الفرع والبرنامج. إن كان طلبك معلقًا فسيتفعل بعد تأكيد الدفع.","No active subscription for this branch and program. Pending orders activate once payment is confirmed.")}<br><a class="btn" href="#/checkout?branch=${branch}&program=${program}">${t("اشترك الآن","Subscribe")}</a></div>`
+  const chosen = `<h3>${GROUPS().find(g => g.k === group).n}${hour ? " — " + period(hour) : ""}</h3><p>${esc(nameOf("branches",branch))} · ${esc(nameOf("programs",program))}</p>`;
+  const body = !sub ? `<div class="card">${chosen}<p style="margin:10px 0">${t("لتأكيد الحجز: اشترك في الباقة، وبعد تأكيد الدفع ارجع هنا واضغط «تأكيد الحجز».","To book: subscribe, and once payment is confirmed come back and press Confirm booking.")}</p>${me ? `<a class="btn" href="#/checkout?branch=${branch}&program=${program}">${t("اشترك الآن","Subscribe")}</a>` : `<a class="btn" href="#/register">${t("إنشاء حساب","Create account")}</a> <a class="btn ghost" href="#/login">${t("دخول","Sign in")}</a>`}</div>`
     : need < 1 ? `<div class="empty">${t("كل حصص اشتراكك محجوزة. لتغيير الموعد ألغِ الحجوزات من «حجوزاتي».","All your sessions are booked. Cancel them under My bookings to change.")}<br><a class="btn" href="#/dashboard/calendar">${t("حجوزاتي","My bookings")}</a></div>`
     : !plan.length ? `<div class="empty">${t("لا توجد أماكن متاحة في هذا الموعد. اختر موعدًا آخر.","Nothing available at this time. Pick another.")}</div>`
     : `<div class="card"><h3>${GROUPS().find(g => g.k === group).n} — ${period(hour)}</h3><p>${t("سيتم حجز","Sessions to book")}: <b>${plan.length}</b></p>${plan.length < need ? `<p class="tag pending" style="white-space:normal">${t(`باقي ${need - plan.length} حصة: بعد التأكيد اختار مجموعة أيام تانية واحجزها`, `${need - plan.length} more: after confirming, pick another day group to book them`)}</p>` : ""}<div style="margin:10px 0">${plan.map(d => `<span class="tag" style="margin:3px">${DAYS()[dow(d)]} <bdi>${d}</bdi></span>`).join("")}</div><button class="btn" data-act="bookgroup" data-sub="${sub.id}" data-days="${group}" data-time="${hour}">${t("تأكيد الحجز","Confirm booking")}</button></div>`;
@@ -456,9 +459,9 @@ P.book = () => {
   return sec(t("احجز مواعيدك","Book your sessions"), "", `<div class="cta" style="margin-bottom:18px;animation:none">${kinds}</div><div class="fields">
   ${select("1. "+t("الفرع","Branch"),"branch",opts(on("branches"),branch,b=>L(b,"name")),"data-pick")}
   ${select("2. "+t("البرنامج","Program"),"program",opts(on("programs").filter(p => !!p.is_private === priv),program,p=>L(p,"name")),"data-pick")}
-  ${subs.length?select("3. "+t("الاشتراك","Subscription"),"sub",opts(subs,sub.id,s=>`${nameOf("packages",s.package_id)} (${s.remaining} ${t("متبقية","left")})`),"data-pick"):""}
-  ${sub?select("4. "+t("الأيام","Days"),"days",opts(GROUPS(),group,g=>g.n,g=>g.k),"data-pick"):""}
-  ${sub&&hours.length?select("5. "+t("الساعة","Time"),"hour",opts(hours,hour,period,h=>h),"data-pick"):""}</div>${body}`);
+  ${select("3. "+t("الأيام","Days"),"days",opts(GROUPS(),group,g=>g.n,g=>g.k),"data-pick")}
+  ${select("4. "+t("الساعة","Time"),"hour",opts(hours,hour,period,h=>h),"data-pick")}
+  ${subs.length>1?select("5. "+t("الاشتراك","Subscription"),"sub",opts(subs,sub.id,s=>`${nameOf("packages",s.package_id)} (${s.remaining} ${t("متبقية","left")})`),"data-pick"):""}</div>${body}`);
 };
 
 /* ========= 9) customer dashboard ========= */

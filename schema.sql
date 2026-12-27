@@ -160,8 +160,7 @@ grant execute on function set_payment to authenticated, service_role;
 
 -- ===== البيانات الأولية =====
 insert into branches(name_ar,name_en,address_ar,address_en,phone) select a,b,a||'، '||c,b||', '||d,'01060147698' from (values
- ('التجمع الخامس','Fifth Settlement','القاهرة','Cairo'),('كلية التربية الرياضية - فيصل','Faculty of Physical Education, Faisal','الجيزة','Giza'),('مصر الجديدة','Heliopolis','القاهرة','Cairo'),
- ('نبروه','Nabrouh','الدقهلية','Dakahlia'),('المنصورة','Mansoura','الدقهلية','Dakahlia'),('بلقاس','Belqas','الدقهلية','Dakahlia')) v(a,b,c,d);
+ ('المنصورة','Mansoura','الدقهلية','Dakahlia'),('بلقاس','Belqas','الدقهلية','Dakahlia'),('نبروه','Nabrouh','الدقهلية','Dakahlia')) v(a,b,c,d);
 insert into programs(icon,name_ar,name_en,desc_ar,desc_en) values
  ('🐬','سباحة الأطفال','Kids lessons','أمان وثقة في الماء من خلال اللعب المنظم','Water safety and confidence through guided play'),
  ('🏊','سباحة الكبار','Adult lessons','ابدأ في أي عمر بخطوات مريحة','Start at any age, at a comfortable pace'),
@@ -169,8 +168,7 @@ insert into programs(icon,name_ar,name_en,desc_ar,desc_en) values
  ('⚡','تدريب متقدم','Advanced training','تحسين التكنيك للسباحات الأربع','Refine all four strokes'),
  ('⭐','تدريب خاص','Private lessons','مدرب واحد وخطة على مقاسك','One coach, a plan built for you'),
  ('🏆','فرق البطولات','Competitive team','لياقة وسرعة وبدايات ودورانات','Fitness, speed, starts and turns');
--- أسعار تجريبية: عدّلها من لوحة الإدارة
-insert into packages(name_ar,name_en,sessions,days,price) values('اشتراك شهري','Monthly',8,30,800),('باقة 8 حصص','8 sessions',8,45,900),('باقة 12 حصة','12 sessions',12,60,1250),('تدريب VIP خاص','Private VIP',8,45,2500);
+insert into packages(name_ar,name_en,sessions,days,price) values('باقة 8 حصص','8 sessions',8,45,1000),('باقة 12 حصة','12 sessions',12,60,1500),('تدريب VIP خاص','Private VIP',8,45,2500);
 insert into content(id,data) values(1,'{}');
 commit;
 -- بعد إنشاء حسابك من الموقع، اجعله مديرًا (استبدل البريد):

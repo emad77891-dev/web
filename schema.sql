@@ -209,6 +209,29 @@ begin
 end $$;
 revoke execute on function book_group from public, anon;
 grant execute on function book_group to authenticated;
+-- برايفت خاص + حد المجموعة 5
+alter table programs add column is_private boolean not null default false;
+alter table packages add column is_private boolean not null default false;
+update programs set is_private=true where icon='⭐';
+update packages set is_private=true where name_en='Private VIP';
+update slots set capacity=5 where program_id is null;
+insert into slots(branch_id,program_id,weekday,start_time,capacity)
+select b.id, p.id, d, make_time(h,0,0), 1 from branches b cross join programs p cross join unnest(array[5,6,0,2,1,3]) d cross join generate_series(15,21) h where p.is_private;
+
+create function check_sub_private() returns trigger language plpgsql set search_path=public as $$
+begin
+  if (select is_private from packages where id=new.package_id) is distinct from (select is_private from programs where id=new.program_id) then raise exception 'PRIVATE_MATCH'; end if;
+  return new;
+end $$;
+create trigger check_sub_private before insert on subscriptions for each row execute function check_sub_private();
+
+create function check_booking_private() returns trigger language plpgsql set search_path=public as $$
+begin
+  if (select program_id from slots where id=new.slot_id) is null and (select p.is_private from subscriptions s join programs p on p.id=s.program_id where s.id=new.subscription_id) then raise exception 'SLOT'; end if;
+  return new;
+end $$;
+create trigger check_booking_private before insert on bookings for each row execute function check_booking_private();
+revoke execute on function check_sub_private, check_booking_private from public, anon, authenticated;
 commit;
 -- بعد إنشاء حسابك من الموقع، اجعله مديرًا (استبدل البريد):
 -- update profiles set role='admin' where email='you@example.com';

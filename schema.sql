@@ -175,12 +175,40 @@ insert into programs(icon,name_ar,name_en,desc_ar,desc_en) values
  ('🏆','فرق البطولات','Competitive team','لياقة وسرعة وبدايات ودورانات','Fitness, speed, starts and turns');
 insert into packages(name_ar,name_en,sessions,days,price) values('باقة 8 حصص','8 sessions',8,45,1000),('باقة 12 حصة','12 sessions',12,60,1500),('تدريب VIP خاص','Private VIP',8,45,2500);
 insert into content(id,data) values(1,'{}');
--- مواعيد أولية: عدّلها من لوحة الإدارة
-with b as (select id, case name_en when 'Mansoura' then 0 when 'Belqas' then 1 else 2 end i from branches),
-p as (select id, case icon when '🐬' then 0 when '🏊' then 1 when '🌊' then 2 when '⚡' then 3 when '⭐' then 4 else 5 end j from programs)
+-- المواعيد: 3 مجموعات أيام، كل حصة ساعة من 3 العصر إلى 10 مساءً
+alter table slots alter column program_id drop not null;
+delete from slots s where not exists(select 1 from bookings b where b.slot_id=s.id);
 insert into slots(branch_id,program_id,weekday,start_time,capacity)
-select b.id, p.id, d.w, make_time(15+((b.i+p.j)%6),0,0), case when p.j=4 then 1 else 10 end
-from b cross join p cross join lateral (values (case when p.j%5=4 then 6 else p.j%5 end), ((p.j+3)%7)) d(w);
+select b.id, null, d, make_time(h,0,0), 10 from branches b cross join unnest(array[5,6,0,2,1,3]) d cross join generate_series(15,21) h;
+
+create function book_group(p_sub uuid, p_days int[], p_time time) returns int language plpgsql security invoker set search_path=public as $$
+declare s subscriptions; r record; need int; done int := 0;
+begin
+  if p_days not in ('{5,6}'::int[], '{0,2}'::int[], '{1,3}'::int[]) then raise exception 'INVALID'; end if;
+  select * into s from subscriptions where id=p_sub;
+  if not found then raise exception 'FORBIDDEN'; end if;
+  if s.status<>'active' then raise exception 'SUB_INACTIVE'; end if;
+  need := s.remaining - (select count(*) from bookings where subscription_id=s.id and status='booked');
+  if need<1 then raise exception 'NO_SESSIONS'; end if;
+  for r in
+    select d::date as day, sl.id as slot
+    from generate_series(greatest(s.start_date, cairo_now()::date)::timestamp, s.end_date::timestamp, interval '1 day') d
+    join slots sl on sl.weekday=extract(dow from d) and sl.weekday=any(p_days) and sl.branch_id=s.branch_id and sl.start_time=p_time and sl.active and (sl.program_id is null or sl.program_id=s.program_id)
+    order by d
+  loop
+    exit when done>=need;
+    begin
+      perform book_session(r.slot, r.day, p_sub);
+      done := done+1;
+    exception when raise_exception then
+      if sqlerrm not in ('FULL','DOUBLE','SLOT') then raise; end if;
+    end;
+  end loop;
+  if done=0 then raise exception 'SLOT'; end if;
+  return done;
+end $$;
+revoke execute on function book_group from public, anon;
+grant execute on function book_group to authenticated;
 commit;
 -- بعد إنشاء حسابك من الموقع، اجعله مديرًا (استبدل البريد):
 -- update profiles set role='admin' where email='you@example.com';

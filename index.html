@@ -132,6 +132,9 @@ const addDays = (d, n) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x
 const dow = d => new Date(d + "T00:00:00Z").getUTCDay();
 const DAYS = () => t("الأحد,الاثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت","Sun,Mon,Tue,Wed,Thu,Fri,Sat").split(",");
 const hm = s => String(s || "").slice(0,5);
+const GROUPS = () => [{k:"5,6",n:t("الجمعة والسبت","Friday & Saturday")},{k:"0,2",n:t("الأحد والثلاثاء","Sunday & Tuesday")},{k:"1,3",n:t("الاثنين والأربعاء","Monday & Wednesday")}];
+const period = v => { const h = parseInt(v,10), f = x => (x % 12 || 12) + ":00"; return `${t("من","")} ${f(h)} ${t("لـ","-")} ${f(h+1)} ${h >= 12 ? t("م","PM") : t("ص","AM")}`.trim(); };
+const forProgram = (slot, pid) => !slot.program_id || slot.program_id === pid;
 const money = n => Number(n || 0).toLocaleString("en-US") + " " + t("ج.م","EGP");
 const LEVELS = () => ({beginner:t("مبتدئ","Beginner"), intermediate:t("متوسط","Intermediate"), advanced:t("متقدم","Advanced"), competitive:t("بطولات","Competitive")});
 const STATUS = () => ({pending:t("معلّق","Pending"),paid:t("مدفوع","Paid"),cancelled:t("ملغي","Cancelled"),active:t("نشط","Active"),expired:t("منتهي","Expired"),booked:t("محجوز","Booked"),attended:t("حضر","Attended"),absent:t("غائب","Absent")});
@@ -159,7 +162,7 @@ function seed() {
   const pk = [["باقة 8 حصص","8 sessions",8,45,1000],["باقة 12 حصة","12 sessions",12,60,1500],["تدريب VIP خاص","Private VIP",8,45,2500]]
     .map((x,i)=>({id:"k"+i,name_ar:x[0],name_en:x[1],sessions:x[2],days:x[3],price:x[4],desc_ar:"",desc_en:"",active:true}));
   const slots = [];
-  b.forEach((br,i)=>pr.forEach((p,j)=>[j%5===4?6:j%5, (j+3)%7].forEach((w,n)=>slots.push({id:`s${i}-${j}-${n}`,branch_id:br.id,program_id:p.id,coach_id:null,weekday:w,start_time:`${15+((i+j)%6)}:00`,capacity:p.id==="p4"?1:10,active:true}))));
+  b.forEach((br,i)=>[5,6,0,2,1,3].forEach(w=>{ for (let h=15;h<22;h++) slots.push({id:`s${i}-${w}-${h}`,branch_id:br.id,program_id:null,coach_id:null,weekday:w,start_time:`${h}:00`,capacity:10,active:true}); }));
   const content = {sample:true, hero_ar:"تعلم السباحة من البداية حتى الاحتراف", hero_en:"Learn to swim, from first splash to pro",
     lead_ar:"برامج للأطفال والكبار بفروعنا في المنصورة وبلقاس ونبروه. اختر فرعك واحجز موعدك أونلاين.", lead_en:"Programs for kids and adults in Mansoura, Belqas and Nabrouh. Pick a branch and book online.",
     about_ar:"أكاديمية كابتن عماد حمدي متخصصة في تعليم السباحة والتدريب الرياضي، من أول خطوة في الماء حتى الإعداد للبطولات.", about_en:"Cap Emad Hamdy Academy teaches swimming and sports training, from the first step in the water to competition.",
@@ -172,8 +175,8 @@ let S = null, me = null, load = [], sb = null;
 
 const demo = {
   db:null, session:null,
-  async init() { try { this.db = JSON.parse(localStorage.getItem("cea_db2")); this.session = localStorage.getItem("cea_uid"); } catch {} if (!this.db) this.db = seed(); const c = this.db.content, d = seed().content; if (c.about_ar.startsWith("أكاديمية كابتن عماد متخصصة")) c.about_ar = d.about_ar; if (c.about_en.startsWith("Captain "+"Emad Academy")) c.about_en = d.about_en; },
-  persist() { try { localStorage.setItem("cea_db2", JSON.stringify(this.db)); localStorage.setItem("cea_uid", this.session || ""); } catch {} },
+  async init() { try { this.db = JSON.parse(localStorage.getItem("cea_db3")); this.session = localStorage.getItem("cea_uid"); } catch {} if (!this.db) this.db = seed(); const c = this.db.content, d = seed().content; if (c.about_ar.startsWith("أكاديمية كابتن عماد متخصصة")) c.about_ar = d.about_ar; if (c.about_en.startsWith("Captain "+"Emad Academy")) c.about_en = d.about_en; },
+  persist() { try { localStorage.setItem("cea_db3", JSON.stringify(this.db)); localStorage.setItem("cea_uid", this.session || ""); } catch {} },
   user() { return this.db.profiles.find(p => p.id === this.session) || null; },
   async load() {
     const d = this.db, u = this.user(), admin = u?.role === "admin";
@@ -235,13 +238,27 @@ const demo = {
       const s = d.subscriptions.find(x => x.id === a.p_sub), slot = d.slots.find(x => x.id === a.p_slot);
       if (!s || (s.user_id !== u.id && !admin)) fail("FORBIDDEN");
       if (s.status !== "active" || a.p_date < s.start_date || a.p_date > s.end_date) fail("SUB_INACTIVE");
-      if (!slot?.active || slot.branch_id !== s.branch_id || slot.program_id !== s.program_id || dow(a.p_date) !== +slot.weekday || a.p_date < today || (a.p_date === today && hm(slot.start_time) <= now.time)) fail("SLOT");
+      if (!slot?.active || slot.branch_id !== s.branch_id || !forProgram(slot, s.program_id) || dow(a.p_date) !== +slot.weekday || a.p_date < today || (a.p_date === today && hm(slot.start_time) <= now.time)) fail("SLOT");
       const live = d.bookings.filter(b => b.status !== "cancelled");
       if (live.some(b => b.user_id === s.user_id && b.date === a.p_date && hm(b.start_time) === hm(slot.start_time))) fail("DOUBLE");
       if (live.filter(b => b.slot_id === slot.id && b.date === a.p_date).length >= +slot.capacity) fail("FULL");
       if (live.filter(b => b.subscription_id === s.id && b.status === "booked").length >= s.remaining) fail("NO_SESSIONS");
       d.bookings.push({id:uid(), user_id:s.user_id, subscription_id:s.id, slot_id:slot.id, date:a.p_date, start_time:slot.start_time, status:"booked"});
       note(s.user_id, `تأكيد الحجز: ${a.p_date} الساعة ${hm(slot.start_time)}`, `Booking confirmed: ${a.p_date} at ${hm(slot.start_time)}`);
+    }
+    if (name === "book_group") {
+      const s = d.subscriptions.find(x => x.id === a.p_sub);
+      if (!s || (s.user_id !== u.id && !admin)) fail("FORBIDDEN");
+      if (s.status !== "active") fail("SUB_INACTIVE");
+      const need = s.remaining - d.bookings.filter(b => b.subscription_id === s.id && b.status === "booked").length; let done = 0;
+      if (need < 1) fail("NO_SESSIONS");
+      for (let day = s.start_date > today ? s.start_date : today; day <= s.end_date && done < need; day = addDays(day, 1)) {
+        const slot = d.slots.find(x => a.p_days.includes(dow(day)) && +x.weekday === dow(day) && x.branch_id === s.branch_id && x.active && forProgram(x, s.program_id) && hm(x.start_time) === a.p_time);
+        if (!slot) continue;
+        try { await this.rpc("book_session", {p_slot:slot.id, p_date:day, p_sub:s.id}); done++; } catch (e) { if (!["FULL","DOUBLE","SLOT"].includes(e.message)) throw e; }
+      }
+      if (!done) fail("SLOT");
+      return done;
     }
     if (name === "cancel_booking") {
       const b = d.bookings.find(x => x.id === a.p_id); if (!b || (b.user_id !== u.id && !admin)) fail("FORBIDDEN");
@@ -319,8 +336,8 @@ const select = (label, name, html, attrs="") => `<label class="f">${label}<selec
 const sampleNote = () => S.content.sample ? `<p class="tag pending">${t("المواعيد أمثلة أولية، تأكد منها معنا قبل الدفع","Times are samples, please confirm before paying")}</p>` : "";
 const programCards = () => `<div class="grid">${on("programs").map(p=>`<article class="card reveal"><div class="ico">${esc(p.icon)}</div><h3>${esc(L(p,"name"))}</h3><p>${esc(L(p,"desc"))}</p><p style="margin-top:14px"><a class="btn sm" href="#/book?program=${p.id}">${t("احجز هذا البرنامج","Book this program")}</a></p></article>`).join("")}</div>`;
 const packageCards = () => `${sampleNote()}<div class="grid" style="margin-top:14px">${on("packages").map(k=>`<article class="card reveal"><h3>${esc(L(k,"name"))}</h3><div class="price">${money(k.price)}</div><p>${k.sessions} ${t("حصص","sessions")}، ${t("صالحة","valid")} ${k.days} ${t("يوم","days")}</p><p>${esc(L(k,"desc"))}</p><p style="margin-top:14px"><a class="btn" href="#/checkout?pack=${k.id}">${t("اشترك الآن","Subscribe")}</a></p></article>`).join("")}</div>`;
-const scheduleOf = bid => { const list = on("slots").filter(s => s.branch_id === bid).sort((a,b)=>a.weekday-b.weekday || String(a.start_time).localeCompare(b.start_time));
-  return list.length ? list.map(s=>`<div class="slot"><span>${DAYS()[s.weekday]} ${hm(s.start_time)}</span><span>${esc(nameOf("programs",s.program_id))}</span></div>`).join("") : `<p>${t("المواعيد تعلن قريبًا","Schedule coming soon")}</p>`; };
+const scheduleOf = bid => { const list = on("slots").filter(s => s.branch_id === bid);
+  return list.length ? GROUPS().map(g => { const hs = list.filter(s => g.k.split(",").map(Number).includes(+s.weekday)).map(s => parseInt(s.start_time,10)).sort((a,b)=>a-b); return hs.length ? `<div class="slot"><span>${g.n}</span><span>${t("من","")} ${hs[0]%12||12} ${t("لـ","-")} ${(hs[hs.length-1]+1)%12||12} ${t("م","PM")}</span></div>` : ""; }).join("") : `<p>${t("المواعيد تعلن قريبًا","Schedule coming soon")}</p>`; };
 const branchCards = full => `<div class="grid">${on("branches").map(b=>`<article class="card reveal"><h3>📍 ${esc(L(b,"name"))}</h3><p>${esc(L(b,"address"))}</p><p><a href="tel:${esc(b.phone)}" dir="ltr">${esc(b.phone)}</a></p>
   ${full?`<details style="margin:10px 0"><summary><b>${t("المواعيد المتاحة","Schedule")}</b></summary>${scheduleOf(b.id)}</details>`:""}
   <p class="cta" style="margin-top:12px;animation:none"><a class="btn sm" href="#/book?branch=${b.id}">${t("احجز هنا","Book here")}</a><a class="btn sm ghost" target="_blank" rel="noopener" href="${safeUrl(b.map_url)||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(b.name_ar+" "+b.address_ar)}">${t("الخريطة","Map")}</a></p></article>`).join("")}</div>`;
@@ -394,19 +411,28 @@ P.book = () => {
   const program = pick.program || q.get("program") || me.program_id || on("programs")[0]?.id;
   const subs = S.subscriptions.filter(s => s.user_id === me.id && subState(s) === "active" && s.branch_id === branch && s.program_id === program);
   const sub = subs.find(s => s.id === pick.sub) || subs[0];
-  const now = cairo(), days = [];
-  if (sub) for (let i = 0; i < 28; i++) {
-    const d = addDays(now.date, i); if (d < sub.start_date || d > sub.end_date) continue;
-    const list = on("slots").filter(s => s.branch_id === branch && s.program_id === program && +s.weekday === dow(d) && (d > now.date || hm(s.start_time) > now.time));
-    if (list.length) days.push(`<div class="card"><h3>${DAYS()[dow(d)]} <bdi>${d}</bdi></h3>${list.map(s => {
-      const free = s.capacity - (load[s.id+"|"+d] || 0), mine = S.bookings.some(b => b.user_id===me.id && b.slot_id===s.id && b.date===d && b.status!=="cancelled");
-      return `<div class="slot"><span><bdi>${hm(s.start_time)}</bdi> <small>${t("متاح","free")} ${Math.max(0,free)}</small></span>${mine?tag("booked"):free>0?`<button class="btn sm" data-act="book" data-slot="${s.id}" data-date="${d}" data-sub="${sub.id}">${t("احجز","Book")}</button>`:`<span class="tag cancelled">${t("مكتمل","Full")}</span>`}</div>`; }).join("")}</div>`);
+  const now = cairo(), group = pick.days || GROUPS()[0].k, wanted = group.split(",").map(Number);
+  const mine = sub ? S.bookings.filter(x => x.subscription_id === sub.id && x.status === "booked") : [];
+  const need = sub ? sub.remaining - mine.length : 0;
+  const slotsFor = on("slots").filter(x => x.branch_id === branch && forProgram(x, program) && wanted.includes(+x.weekday));
+  const hours = [...new Set(slotsFor.map(x => hm(x.start_time)))].sort();
+  const hour = hours.includes(pick.hour) ? pick.hour : hours[0];
+  const plan = [];
+  if (sub && hour) for (let d = sub.start_date > now.date ? sub.start_date : now.date; d <= sub.end_date && plan.length < need; d = addDays(d, 1)) {
+    const x = slotsFor.find(k => +k.weekday === dow(d) && hm(k.start_time) === hour);
+    if (!x || (d === now.date && hour <= now.time) || S.bookings.some(k => k.user_id === me.id && k.date === d && hm(k.start_time) === hour && k.status !== "cancelled") || (load[x.id+"|"+d] || 0) >= x.capacity) continue;
+    plan.push(d);
   }
-  return sec(t("احجز حصتك","Book a session"), "", `<div class="fields">
+  const body = !sub ? `<div class="empty">${t("لا يوجد اشتراك نشط لهذا الفرع والبرنامج. إن كان طلبك معلقًا فسيتفعل بعد تأكيد الدفع.","No active subscription for this branch and program. Pending orders activate once payment is confirmed.")}<br><a class="btn" href="#/checkout?branch=${branch}&program=${program}">${t("اشترك الآن","Subscribe")}</a></div>`
+    : need < 1 ? `<div class="empty">${t("كل حصص اشتراكك محجوزة. لتغيير الموعد ألغِ الحجوزات من «حجوزاتي».","All your sessions are booked. Cancel them under My bookings to change.")}<br><a class="btn" href="#/dashboard/calendar">${t("حجوزاتي","My bookings")}</a></div>`
+    : !plan.length ? `<div class="empty">${t("لا توجد أماكن متاحة في هذا الموعد. اختر موعدًا آخر.","Nothing available at this time. Pick another.")}</div>`
+    : `<div class="card"><h3>${GROUPS().find(g => g.k === group).n} — ${period(hour)}</h3><p>${t("سيتم حجز","Sessions to book")}: <b>${plan.length}</b></p><div style="margin:10px 0">${plan.map(d => `<span class="tag" style="margin:3px">${DAYS()[dow(d)]} <bdi>${d}</bdi></span>`).join("")}</div><button class="btn" data-act="bookgroup" data-sub="${sub.id}" data-days="${group}" data-time="${hour}">${t("تأكيد الحجز","Confirm booking")}</button></div>`;
+  return sec(t("احجز مواعيدك","Book your sessions"), "", `<div class="fields">
   ${select("1. "+t("الفرع","Branch"),"branch",opts(on("branches"),branch,b=>L(b,"name")),"data-pick")}
   ${select("2. "+t("البرنامج","Program"),"program",opts(on("programs"),program,p=>L(p,"name")),"data-pick")}
-  ${subs.length?select("3. "+t("الاشتراك","Subscription"),"sub",opts(subs,sub.id,s=>`${nameOf("packages",s.package_id)} (${s.remaining} ${t("متبقية","left")})`),"data-pick"):""}</div>
-  ${!sub ? `<div class="empty">${t("لا يوجد اشتراك نشط لهذا الفرع والبرنامج. إن كان طلبك معلقًا فسيتفعل بعد تأكيد الدفع.","No active subscription for this branch and program. Pending orders activate once payment is confirmed.")}<br><a class="btn" href="#/checkout?branch=${branch}&program=${program}">${t("اشترك الآن","Subscribe")}</a></div>` : days.length ? `<div class="grid">${days.join("")}</div>` : `<div class="empty">${t("لا توجد مواعيد متاحة خلال مدة اشتراكك","No available times within your subscription")}</div>`}`);
+  ${subs.length?select("3. "+t("الاشتراك","Subscription"),"sub",opts(subs,sub.id,s=>`${nameOf("packages",s.package_id)} (${s.remaining} ${t("متبقية","left")})`),"data-pick"):""}
+  ${sub?select("4. "+t("الأيام","Days"),"days",opts(GROUPS(),group,g=>g.n,g=>g.k),"data-pick"):""}
+  ${sub&&hours.length?select("5. "+t("الساعة","Time"),"hour",opts(hours,hour,period,h=>h),"data-pick"):""}</div>${body}`);
 };
 
 /* ========= 9) customer dashboard ========= */
@@ -419,7 +445,7 @@ function bookingRows(list, staff) {
     let a = "";
     if (staff && b.status !== "cancelled" && b.date <= today) a += `<button class="btn sm ok" data-act="attend" data-id="${b.id}" data-s="attended">${t("حضر","Present")}</button> <button class="btn sm bad" data-act="attend" data-id="${b.id}" data-s="absent">${t("غاب","Absent")}</button> `;
     if (b.status === "booked" && (b.date >= today) && (!staff || me.role === "admin")) a += `<button class="btn sm ghost" data-act="cancel" data-id="${b.id}">${t("إلغاء","Cancel")}</button>`;
-    return [`<bdi>${b.date}</bdi>`, hm(b.start_time), ...who, esc(nameOf("branches", slot?.branch_id)), tag(b.status), a];
+    return [`<bdi>${b.date}</bdi>`, period(b.start_time), ...who, esc(nameOf("branches", slot?.branch_id)), tag(b.status), a];
   }));
 }
 function payRows(list, admin) {
@@ -451,16 +477,17 @@ const ENTITIES = {
   programs: () => [["icon",t("رمز","Icon")], ...both("name","اسم البرنامج","Name"), ...both("desc","الوصف","Description"), ["active",t("مفعّل","Active"),"check"]],
   packages: () => [...both("name","اسم الباقة","Name"), ["price",t("السعر","Price"),"number"], ["sessions",t("عدد الحصص","Sessions"),"number"], ["days",t("الصلاحية بالأيام","Valid days"),"number"], ...both("desc","التفاصيل","Details","optional"), ["active",t("مفعّل","Active"),"check"]],
   coaches: () => [["name",t("اسم المدرب","Name")], ["bio",t("نبذة ومؤهلات","Bio"),"optional"], ["active",t("مفعّل","Active"),"check"]],
-  slots: () => [["branch_id",t("الفرع","Branch"),"branches"], ["program_id",t("البرنامج","Program"),"programs"], ["coach_id",t("المدرب","Coach"),"coaches"], ["weekday",t("اليوم","Day"),"day"], ["start_time",t("الساعة","Time"),"time"], ["capacity",t("السعة","Capacity"),"number"], ["active",t("مفعّل","Active"),"check"]],
+  slots: () => [["branch_id",t("الفرع","Branch"),"branches"], ["program_id",t("البرنامج","Program"),"anyprogram"], ["coach_id",t("المدرب","Coach"),"coaches"], ["weekday",t("اليوم","Day"),"day"], ["start_time",t("الساعة","Time"),"time"], ["capacity",t("السعة","Capacity"),"number"], ["active",t("مفعّل","Active"),"check"]],
   testimonials: () => [["name",t("اسم العميل","Customer name")], ["text",t("رأيه (بعد موافقته)","Quote (with consent)")], ["active",t("ظاهر","Visible"),"check"]]
 };
-const show = (v, type, k) => type === "check" ? (v ? "✅" : "—") : type === "day" ? DAYS()[v] : ["branches","programs","coaches"].includes(type) ? esc(type==="coaches" ? by("coaches",v)?.name || "—" : nameOf(type,v)) : type === "user" ? esc(v ? userName(v) : "—") : k === "start_time" ? hm(v) : esc(v);
+const show = (v, type, k) => type === "anyprogram" ? (v ? esc(nameOf("programs",v)) : t("كل البرامج","All programs")) : k === "start_time" ? period(v) : type === "check" ? (v ? "✅" : "—") : type === "day" ? DAYS()[v] : ["branches","programs","coaches"].includes(type) ? esc(type==="coaches" ? by("coaches",v)?.name || "—" : nameOf(type,v)) : type === "user" ? esc(v ? userName(v) : "—") : k === "start_time" ? hm(v) : esc(v);
 const pager = {page:0, q:""};
 function control([k, label, type="text"], row) {
   const v = row[k] ?? "";
   if (type === "check") return `<label class="f">${label}<input type="checkbox" name="${k}" style="width:24px;height:24px" ${row.id ? (v?"checked":"") : "checked"}></label>`;
   if (type === "day") return select(label,k,opts([0,1,2,3,4,5,6],v,d=>DAYS()[d],d=>d));
   if (type === "branches" || type === "programs") return select(label,k,opts(S[type],v,x=>L(x,"name")),"required");
+  if (type === "anyprogram") return select(label,k,`<option value="">${t("كل البرامج","All programs")}</option>`+opts(S.programs,v,x=>L(x,"name")));
   if (type === "coaches") return select(label,k,`<option value="">—</option>`+opts(S.coaches,v,x=>x.name));
   if (type === "user") return select(label,k,`<option value="">—</option>`+opts(S.profiles.filter(p=>p.role!=="admin"),v,x=>`${x.full_name} (${x.email})`));
   return field(label,k,`type=${type==="optional"?"text":type} ${type==="optional"?"":"required"} ${type==="number"?"min=0":""} maxlength=300`, k==="start_time"?hm(v):v);
@@ -569,7 +596,7 @@ document.addEventListener("submit", async e => {
     const name = f.dataset.t; for (const [k,,type] of ENTITIES[name]()) { if (type === "check") o[k] = !!o[k]; if (type === "number" || type === "day") o[k] = Number(o[k]); }
     if (o.phone !== undefined && !/^\+?\d{7,15}$/.test(o.phone = digits(o.phone))) return toast(t("رقم الهاتف غير صحيح","Invalid phone"), true);
     if ((name === "slots" && o.capacity < 1) || (name === "packages" && (o.sessions < 1 || o.days < 1))) return toast(t(...ERR.INVALID), true);
-    if (name === "slots" && !o.coach_id) o.coach_id = null;
+    if (name === "slots" && !o.coach_id) o.coach_id = null; if (name === "slots" && !o.program_id) o.program_id = null;
     if (await act(() => api.save(name, {...o, ...(f.dataset.id ? {id:f.dataset.id} : {})}), t("تم الحفظ","Saved"), btn)) $("#dlg").close();
   }
   if (kind === "customer") { if (!checkPhones(o)) return; if (await act(() => api.save("profiles", {...o, id:f.dataset.id, active:!!o.active}), t("تم الحفظ","Saved"), btn)) $("#dlg").close(); }
@@ -589,6 +616,7 @@ document.addEventListener("click", async e => {
   if (a === "logout") { e.preventDefault(); await act(() => api.signOut()); location.hash = "#/home"; }
   if (a === "close") $("#dlg").close();
   if (a === "reset") { const email = b.closest("form").email.value.trim(); if (!email) return toast(t("اكتب بريدك أولًا","Enter your email first"), true); const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo:location.href.split("#")[0]}); toast(error ? errText(error) : t("أرسلنا رابط الاستعادة","Reset link sent"), !!error); }
+  if (a === "bookgroup") { let n; act(async () => { n = await api.rpc("book_group", {p_sub:b.dataset.sub, p_days:b.dataset.days.split(",").map(Number), p_time:b.dataset.time}); }, "", b).then(ok => ok && toast(t(`تم حجز ${n} حصة ✅`, `${n} sessions booked ✅`))); }
   if (a === "book") act(() => api.rpc("book_session", {p_slot:b.dataset.slot, p_date:b.dataset.date, p_sub:b.dataset.sub}), t("تم تأكيد حجزك ✅","Booking confirmed ✅"), b);
   if (a === "cancel" && sure()) act(() => api.rpc("cancel_booking", {p_id:id}), t("تم الإلغاء","Cancelled"), b);
   if (a === "attend") act(() => api.rpc("mark_attendance", {p_id:id, p_status:s}), t("تم تسجيل الحضور","Saved"), b);
@@ -601,7 +629,7 @@ document.addEventListener("click", async e => {
   if (a === "customer") { const c = by("profiles", id); dialog(`<form data-form="customer" data-id="${id}"><div class="fields">${profileFields(c)}${select(t("الدور","Role"),"role",opts(["customer"],c.role,r=>r==="coach"?t("مدرب","Coach"):t("عميل","Customer"),r=>r))}<label class="f">${t("الحساب مفعّل","Active")}<input type="checkbox" name="active" style="width:24px;height:24px" ${c.active!==false?"checked":""}></label></div><button class="btn">${t("حفظ","Save")}</button> ${closeBtn()}</form>`); }
   if (a === "editsub") { const x = by("subscriptions", id); dialog(`<form data-form="sub" data-id="${id}"><div class="fields">${field(t("الحصص المتبقية","Remaining"),"remaining",`type=number min=0 max=${x.total} required`,x.remaining)}${field(t("تاريخ الانتهاء","End date"),"end_date","type=date",x.end_date||"")}</div><button class="btn">${t("حفظ","Save")}</button> ${closeBtn()}</form>`); }
   if (a === "adminbook") { const x = by("subscriptions", id), now = cairo(), list = [];
-    for (let i=0;i<28;i++) { const d = addDays(now.date,i); if (d > x.end_date) break; on("slots").filter(k=>k.branch_id===x.branch_id&&k.program_id===x.program_id&&+k.weekday===dow(d)&&(i||hm(k.start_time)>now.time)).forEach(k=>list.push({v:k.id+"|"+d, n:`${DAYS()[dow(d)]} ${d} ${hm(k.start_time)}`})); }
+    for (let i=0;i<28;i++) { const d = addDays(now.date,i); if (d > x.end_date) break; on("slots").filter(k=>k.branch_id===x.branch_id&&forProgram(k, x.program_id)&&+k.weekday===dow(d)&&(i||hm(k.start_time)>now.time)).forEach(k=>list.push({v:k.id+"|"+d, n:`${DAYS()[dow(d)]} ${d} ${period(k.start_time)}`})); }
     dialog(`<form data-form="adminbook" data-id="${id}"><div class="fields">${select(t("الموعد","Time"),"when",opts(list,"",k=>k.n,k=>k.v),"required")}</div><button class="btn">${t("احجز","Book")}</button> ${closeBtn()}</form>`); }
   if (a === "receipt") { const p = by("payments", id), x = by("subscriptions", p.subscription_id); dialog(`<div style="text-align:center"><div style="background:var(--navy);border-radius:14px;padding:10px">${LOGO}</div><h2>Cap Emad Hamdy</h2><p>${t("إيصال دفع","Payment receipt")} #${p.receipt_no}</p></div>${table([t("البيان","Item"),t("القيمة","Value")],[[t("العميل","Customer"),esc(userName(p.user_id))],[t("الباقة","Package"),esc(nameOf("packages",x?.package_id))],[t("الفرع","Branch"),esc(nameOf("branches",x?.branch_id))],[t("المبلغ","Amount"),money(p.amount)],[t("الطريقة","Method"),METHODS()[p.method]],[t("تاريخ الدفع","Paid on"),String(p.paid_at).slice(0,10)]])}<p class="noprint"><button class="btn" data-act="print">${t("طباعة","Print")}</button> ${closeBtn()}</p>`); }
   if (a === "print") print();

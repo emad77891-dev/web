@@ -170,7 +170,7 @@ function seed() {
     .map((x,i)=>({id:"b"+i,name_ar:x[0],name_en:x[1],address_ar:x[0]+"، "+x[2],address_en:x[1]+", "+x[3],phone:"01060147698",map_url:"",active:true}));
   const pr = [["🐬","سباحة الأطفال","Kids lessons","أمان وثقة في الماء من خلال اللعب المنظم","Water safety and confidence through guided play"],["🏊","سباحة الكبار","Adult lessons","ابدأ في أي عمر بخطوات مريحة","Start at any age, at a comfortable pace"],["🌊","كورس المبتدئين","Beginner course","الطفو والتنفس وحركة الرجلين","Floating, breathing and kicking"],["⚡","تدريب متقدم","Advanced training","تحسين التكنيك للسباحات الأربع","Refine all four strokes"],["⭐","تدريب خاص","Private lessons","مدرب واحد وخطة على مقاسك","One coach, a plan built for you"],["🏆","فرق البطولات","Competitive team","لياقة وسرعة وبدايات ودورانات","Fitness, speed, starts and turns"]]
     .map((x,i)=>({id:"p"+i,icon:x[0],name_ar:x[1],name_en:x[2],desc_ar:x[3],desc_en:x[4],is_private:i===4,active:true}));
-  const pk = [["باقة 8 حصص","8 sessions",8,45,1000],["باقة 12 حصة","12 sessions",12,30,1500],["تدريب VIP خاص","Private VIP",8,30,2500]]
+  const pk = [["باقة 8 حصص","8 sessions",8,30,1000],["باقة 12 حصة","12 sessions",12,30,1500],["تدريب VIP خاص","Private VIP",8,30,2500]]
     .map((x,i)=>({id:"k"+i,name_ar:x[0],name_en:x[1],sessions:x[2],days:x[3],price:x[4],desc_ar:"",desc_en:"",is_private:i===2,active:true}));
   const slots = [];
   b.forEach((br,i)=>[5,6,0,2,1,3].forEach(w=>{ for (let h=15;h<22;h++) slots.push({id:`s${i}-${w}-${h}`,branch_id:br.id,program_id:null,coach_id:null,weekday:w,start_time:`${h}:00`,capacity:5,active:true}); }));

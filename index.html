@@ -113,7 +113,7 @@ dialog{border:0;border-radius:var(--r);padding:24px;width:min(640px,94vw);max-he
 "use strict";
 /* ========= 1) CONFIG — ضع بيانات Supabase هنا لتشغيل المنصة فعليًا (راجع README) =========
    publishable/anon key آمن في المتصفح لأن الحماية بـ RLS. لا تضع service_role ولا مفاتيح بوابة الدفع هنا. */
-const CONFIG = { SUPABASE_URL: "", SUPABASE_KEY: "", PAYMENT_FUNCTION: "" };
+const CONFIG = { SUPABASE_URL: "https://xxxvpeuliujyadlrpbdl.supabase.co", SUPABASE_KEY: "sb_publishable_2ghU59JBfeSDh4qysWuVWA_YPRtTEn6", PAYMENT_FUNCTION: "" };
 const DEMO = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_KEY;
 
 /* ========= 2) helpers ========= */
@@ -276,7 +276,7 @@ const live = {
     const state = Object.fromEntries(TABLES.map(n => [n, []])); names.forEach((n,i) => state[n] = got[i]);
     const c = await sb.from("content").select("data").eq("id",1).maybeSingle(); if (c.error) throw c.error;
     state.content = {...seed().content, ...(c.data?.data || {})};
-    const l = await sb.rpc("slot_load"); if (l.error) throw l.error;
+    const l = session ? await sb.rpc("slot_load") : {data:[]}; if (l.error) throw l.error;
     const counts = Object.fromEntries(l.data.map(r => [r.slot_id + "|" + r.date, r.booked]));
     return {state, me: state.profiles.find(p => p.id === session?.user.id) || null, load:counts};
   },
@@ -450,7 +450,7 @@ const ENTITIES = {
   branches: () => [...both("name","اسم الفرع","Name"), ...both("address","العنوان","Address"), ["phone",t("الهاتف","Phone")], ["map_url",t("رابط الخريطة (https)","Map link"),"optional"], ["active",t("مفعّل","Active"),"check"]],
   programs: () => [["icon",t("رمز","Icon")], ...both("name","اسم البرنامج","Name"), ...both("desc","الوصف","Description"), ["active",t("مفعّل","Active"),"check"]],
   packages: () => [...both("name","اسم الباقة","Name"), ["price",t("السعر","Price"),"number"], ["sessions",t("عدد الحصص","Sessions"),"number"], ["days",t("الصلاحية بالأيام","Valid days"),"number"], ...both("desc","التفاصيل","Details","optional"), ["active",t("مفعّل","Active"),"check"]],
-  coaches: () => [["name",t("اسم المدرب","Name")], ["bio",t("نبذة ومؤهلات","Bio"),"optional"], ["user_id",t("حساب دخول المدرب","Login account"),"user"], ["active",t("مفعّل","Active"),"check"]],
+  coaches: () => [["name",t("اسم المدرب","Name")], ["bio",t("نبذة ومؤهلات","Bio"),"optional"], ["active",t("مفعّل","Active"),"check"]],
   slots: () => [["branch_id",t("الفرع","Branch"),"branches"], ["program_id",t("البرنامج","Program"),"programs"], ["coach_id",t("المدرب","Coach"),"coaches"], ["weekday",t("اليوم","Day"),"day"], ["start_time",t("الساعة","Time"),"time"], ["capacity",t("السعة","Capacity"),"number"], ["active",t("مفعّل","Active"),"check"]],
   testimonials: () => [["name",t("اسم العميل","Customer name")], ["text",t("رأيه (بعد موافقته)","Quote (with consent)")], ["active",t("ظاهر","Visible"),"check"]]
 };
@@ -569,7 +569,7 @@ document.addEventListener("submit", async e => {
     const name = f.dataset.t; for (const [k,,type] of ENTITIES[name]()) { if (type === "check") o[k] = !!o[k]; if (type === "number" || type === "day") o[k] = Number(o[k]); }
     if (o.phone !== undefined && !/^\+?\d{7,15}$/.test(o.phone = digits(o.phone))) return toast(t("رقم الهاتف غير صحيح","Invalid phone"), true);
     if ((name === "slots" && o.capacity < 1) || (name === "packages" && (o.sessions < 1 || o.days < 1))) return toast(t(...ERR.INVALID), true);
-    if (name === "coaches" && !o.user_id) o.user_id = null; if (name === "slots" && !o.coach_id) o.coach_id = null;
+    if (name === "slots" && !o.coach_id) o.coach_id = null;
     if (await act(() => api.save(name, {...o, ...(f.dataset.id ? {id:f.dataset.id} : {})}), t("تم الحفظ","Saved"), btn)) $("#dlg").close();
   }
   if (kind === "customer") { if (!checkPhones(o)) return; if (await act(() => api.save("profiles", {...o, id:f.dataset.id, active:!!o.active}), t("تم الحفظ","Saved"), btn)) $("#dlg").close(); }
@@ -598,7 +598,7 @@ document.addEventListener("click", async e => {
   if (a === "page") { pager.page = Math.max(0, pager.page + Number(n)); render(); }
   if (a === "del" && sure()) act(() => api.remove(tb, id), t("تم الحذف","Deleted"), b);
   if (a === "edit") { const row = id ? by(tb, id) : {}; dialog(`<form data-form="entity" data-t="${tb}" data-id="${id||""}"><div class="fields">${ENTITIES[tb]().map(f=>control(f,row)).join("")}</div><button class="btn">${t("حفظ","Save")}</button> ${closeBtn()}</form>`); }
-  if (a === "customer") { const c = by("profiles", id); dialog(`<form data-form="customer" data-id="${id}"><div class="fields">${profileFields(c)}${select(t("الدور","Role"),"role",opts(["customer","coach"],c.role,r=>r==="coach"?t("مدرب","Coach"):t("عميل","Customer"),r=>r))}<label class="f">${t("الحساب مفعّل","Active")}<input type="checkbox" name="active" style="width:24px;height:24px" ${c.active!==false?"checked":""}></label></div><button class="btn">${t("حفظ","Save")}</button> ${closeBtn()}</form>`); }
+  if (a === "customer") { const c = by("profiles", id); dialog(`<form data-form="customer" data-id="${id}"><div class="fields">${profileFields(c)}${select(t("الدور","Role"),"role",opts(["customer"],c.role,r=>r==="coach"?t("مدرب","Coach"):t("عميل","Customer"),r=>r))}<label class="f">${t("الحساب مفعّل","Active")}<input type="checkbox" name="active" style="width:24px;height:24px" ${c.active!==false?"checked":""}></label></div><button class="btn">${t("حفظ","Save")}</button> ${closeBtn()}</form>`); }
   if (a === "editsub") { const x = by("subscriptions", id); dialog(`<form data-form="sub" data-id="${id}"><div class="fields">${field(t("الحصص المتبقية","Remaining"),"remaining",`type=number min=0 max=${x.total} required`,x.remaining)}${field(t("تاريخ الانتهاء","End date"),"end_date","type=date",x.end_date||"")}</div><button class="btn">${t("حفظ","Save")}</button> ${closeBtn()}</form>`); }
   if (a === "adminbook") { const x = by("subscriptions", id), now = cairo(), list = [];
     for (let i=0;i<28;i++) { const d = addDays(now.date,i); if (d > x.end_date) break; on("slots").filter(k=>k.branch_id===x.branch_id&&k.program_id===x.program_id&&+k.weekday===dow(d)&&(i||hm(k.start_time)>now.time)).forEach(k=>list.push({v:k.id+"|"+d, n:`${DAYS()[dow(d)]} ${d} ${hm(k.start_time)}`})); }

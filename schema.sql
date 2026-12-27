@@ -29,9 +29,10 @@ create index on subscriptions(user_id); create index on bookings(slot_id,date); 
 -- ===== helpers =====
 create function is_admin() returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from profiles where id=auth.uid() and role='admin' and active) $$;
 create function is_active() returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from profiles where id=auth.uid() and active) $$;
-create function coaches_slot(p_slot uuid) returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from slots s join coaches c on c.id=s.coach_id where s.id=p_slot and c.user_id=auth.uid() and c.active) and is_active() $$;
-create function coaches_user(p_user uuid) returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from bookings b where b.user_id=p_user and coaches_slot(b.slot_id)) $$;
-create function cairo_now() returns timestamp language sql stable as $$ select now() at time zone 'Africa/Cairo' $$;
+-- الخصوصية: المالك (admin) فقط يرى بيانات العملاء. المدربون بلا صلاحية.
+create function coaches_slot(p_slot uuid) returns boolean language sql immutable set search_path=public as $$ select false $$;
+create function coaches_user(p_user uuid) returns boolean language sql immutable set search_path=public as $$ select false $$;
+create function cairo_now() returns timestamp language sql stable set search_path=public as $$ select now() at time zone 'Africa/Cairo' $$;
 
 -- إنشاء الملف الشخصي عند التسجيل (الدور دائمًا customer)
 create function handle_new_user() returns trigger language plpgsql security definer set search_path=public as $$
@@ -158,6 +159,10 @@ revoke execute on function subscribe, set_payment, book_session, cancel_booking,
 grant execute on function subscribe, book_session, cancel_booking, mark_attendance to authenticated;
 grant execute on function set_payment to authenticated, service_role;
 
+revoke execute on function handle_new_user, guard_profile from public, anon, authenticated;
+revoke execute on function is_admin, is_active, coaches_slot, coaches_user, slot_load from public, anon;
+grant execute on function is_admin, is_active, coaches_slot, coaches_user, slot_load to authenticated;
+
 -- ===== البيانات الأولية =====
 insert into branches(name_ar,name_en,address_ar,address_en,phone) select a,b,a||'، '||c,b||', '||d,'01060147698' from (values
  ('المنصورة','Mansoura','الدقهلية','Dakahlia'),('بلقاس','Belqas','الدقهلية','Dakahlia'),('نبروه','Nabrouh','الدقهلية','Dakahlia')) v(a,b,c,d);
@@ -170,6 +175,12 @@ insert into programs(icon,name_ar,name_en,desc_ar,desc_en) values
  ('🏆','فرق البطولات','Competitive team','لياقة وسرعة وبدايات ودورانات','Fitness, speed, starts and turns');
 insert into packages(name_ar,name_en,sessions,days,price) values('باقة 8 حصص','8 sessions',8,45,1000),('باقة 12 حصة','12 sessions',12,60,1500),('تدريب VIP خاص','Private VIP',8,45,2500);
 insert into content(id,data) values(1,'{}');
+-- مواعيد أولية: عدّلها من لوحة الإدارة
+with b as (select id, case name_en when 'Mansoura' then 0 when 'Belqas' then 1 else 2 end i from branches),
+p as (select id, case icon when '🐬' then 0 when '🏊' then 1 when '🌊' then 2 when '⚡' then 3 when '⭐' then 4 else 5 end j from programs)
+insert into slots(branch_id,program_id,weekday,start_time,capacity)
+select b.id, p.id, d.w, make_time(15+((b.i+p.j)%6),0,0), case when p.j=4 then 1 else 10 end
+from b cross join p cross join lateral (values (case when p.j%5=4 then 6 else p.j%5 end), ((p.j+3)%7)) d(w);
 commit;
 -- بعد إنشاء حسابك من الموقع، اجعله مديرًا (استبدل البريد):
 -- update profiles set role='admin' where email='you@example.com';

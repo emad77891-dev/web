@@ -209,6 +209,8 @@ begin
 end $$;
 revoke execute on function book_group from public, anon;
 grant execute on function book_group to authenticated;
+-- صلاحية شهر
+update packages set days=30 where name_en in('12 sessions','Private VIP');
 -- برايفت خاص + حد المجموعة 5
 alter table programs add column is_private boolean not null default false;
 alter table packages add column is_private boolean not null default false;

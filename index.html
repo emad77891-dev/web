@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAPTAIN EMAD ACADEMY | أكاديمية كابتن عماد للسباحة</title>
+<meta name="description" content="تعلم السباحة من البداية حتى الاحتراف: برامج للأطفال والكبار، حجز حصص واشتراكات أونلاين.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#06172e;--navy2:#0c2a52;--pool:#0aa7d9;--aqua:#7ee3f5;--ink:#0b0f15;--bg:#f3f8fb;--card:#fff;--muted:#56677c;--line:#d9e6ef;--ok:#12805c;--bad:#c0362c;--warn:#9a6700;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:Alexandria,Cairo,sans-serif;line-height:1.35}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(6,23,46,.93);backdrop-filter:blur(10px);color:#fff}
+.bar{display:flex;align-items:center;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 14px Alexandria,sans-serif;letter-spacing:.5px}
+.logo svg{width:42px;height:42px;flex:none}
+nav{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap}
+nav a{padding:7px 11px;border-radius:30px;font-size:14px;color:#cfe4f5;transition:.25s}
+nav a:hover,nav a.on{background:rgba(126,227,245,.16);color:#fff}
+.btn.menu{display:none;margin-inline-start:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:40px;padding:10px 22px;font:700 14px Cairo,sans-serif;cursor:pointer;background:var(--pool);color:#03121f;transition:transform .2s,box-shadow .2s,opacity .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(10,167,217,.35)}
+.btn:disabled{opacity:.5;cursor:wait;transform:none}
+.btn.dark{background:var(--navy);color:#fff}.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.sm{padding:5px 12px;font-size:12.5px}.btn.bad{background:var(--bad);color:#fff}.btn.ok{background:var(--ok);color:#fff}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.hero{position:relative;min-height:min(86vh,720px);display:flex;align-items:center;color:#fff;overflow:hidden;background:linear-gradient(165deg,#041022 0%,#0a2f5c 45%,#0784b3 100%)}
+.hero .photo{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.45;animation:zoom 22s ease-in-out infinite alternate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;mix-blend-mode:screen}
+.hero .wrap{position:relative;z-index:2;padding:70px 0 130px}
+.hero h1{font-size:clamp(32px,6vw,64px);max-width:15ch;font-weight:800}
+.hero h1 span{display:inline-block;opacity:0;animation:rise .8s forwards}
+.hero p{max-width:52ch;margin:18px 0 28px;color:#d6efff;font-size:17px;animation:rise 1s .9s both}
+.cta{display:flex;gap:12px;flex-wrap:wrap;animation:rise 1s 1.1s both}
+.waves{position:absolute;bottom:-1px;left:0;width:100%;height:100px;z-index:1;direction:ltr}
+.waves use{animation:wave 12s linear infinite}
+.waves use:nth-child(2){animation-duration:8s}.waves use:nth-child(3){animation-duration:17s}
+.bubble{position:absolute;bottom:-30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);animation:bubble linear infinite;z-index:1}
+.lane{height:8px;background:repeating-linear-gradient(90deg,#d9433a 0 18px,#fff 18px 36px,var(--pool) 36px 54px,#fff 54px 72px);background-size:72px 8px;animation:lane 5s linear infinite}
+section{padding:64px 0}
+.title{font-size:clamp(23px,3.4vw,34px);margin-bottom:8px;color:var(--navy)}
+.sub{color:var(--muted);margin-bottom:30px;max-width:62ch}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:transform .3s,box-shadow .3s}
+a.card:hover,.grid>.card:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(6,23,46,.12)}
+.card h3{font-size:18px;color:var(--navy);margin-bottom:6px}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,var(--aqua),var(--pool));margin-bottom:14px}
+.price{font:800 30px Alexandria,sans-serif;color:var(--navy);margin:8px 0}
+.dark-sec{background:var(--navy);color:#fff}.dark-sec .title{color:#fff}.dark-sec .sub{color:#b9d3e8}
+.dark-sec .card{background:var(--navy2);border-color:#1d437a}.dark-sec .card h3{color:#fff}
+.pool{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:linear-gradient(#0a8fc2,#075a86)}
+.pool iframe,.pool video{width:100%;height:100%;border:0}
+.pool i{position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,#fff 0 14px,#d9433a 14px 28px);opacity:.75}
+.pool b{position:absolute;font-size:44px;animation:swim 7s linear infinite;direction:ltr}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+form .f{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:700}
+input,select,textarea{font:400 15px Cairo,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;width:100%;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--pool);outline:0;box-shadow:0 0 0 3px rgba(10,167,217,.2)}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:18px}
+.wide{grid-column:1/-1}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;margin-bottom:20px}
+.tabs a{white-space:nowrap;padding:7px 16px;border-radius:30px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700}
+.tabs a.on{background:var(--navy);color:#fff}
+.tbl{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#e8f3f9;color:var(--navy)}
+.tag{display:inline-block;padding:1px 10px;border-radius:20px;font-size:12px;font-weight:700;background:#e8f3f9;color:var(--navy)}
+.tag.paid,.tag.active,.tag.attended{background:#def3e9;color:var(--ok)}.tag.pending,.tag.booked{background:#fff0cc;color:var(--warn)}.tag.cancelled,.tag.absent,.tag.expired{background:#fbe4e2;color:var(--bad)}
+.stat b{display:block;font:800 28px Alexandria,sans-serif;color:var(--pool)}
+.meter{height:10px;background:#e1eef6;border-radius:9px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--pool),var(--aqua));animation:grow 1.1s both}
+.slot{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px dashed var(--line);padding:9px 0;flex-wrap:wrap}
+.empty{padding:26px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:var(--r)}
+.note{background:#fff3d1;color:#6b4a00;padding:8px 16px;text-align:center;font-size:13px}
+footer{background:#030d1b;color:#a9c2d8;padding:46px 0 24px;font-size:14px}footer h3{color:#fff;font-size:15px;margin-bottom:8px}footer a{display:block;padding:2px 0}footer a:hover{color:var(--aqua)}
+#toast{position:fixed;z-index:50;bottom:90px;inset-inline:0;display:grid;justify-items:center;gap:8px;pointer-events:none}
+#toast div{background:var(--navy);color:#fff;padding:11px 20px;border-radius:14px;max-width:92vw;animation:rise .35s both;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#toast div.err{background:var(--bad)}
+.wa{position:fixed;z-index:30;bottom:20px;inset-inline-end:20px;background:#1faa59;color:#fff;border-radius:40px;padding:11px 20px;font-weight:700;animation:pulse 2.6s infinite}
+dialog{border:0;border-radius:var(--r);padding:24px;width:min(640px,94vw);max-height:90vh;margin:auto;color:var(--ink)}dialog::backdrop{background:rgba(3,13,27,.65)}
+.spin{width:44px;height:44px;margin:90px auto;border:5px solid var(--line);border-top-color:var(--pool);border-radius:50%;animation:spin .8s linear infinite}
+.page{animation:rise .45s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes wave{from{transform:translateX(-90px)}to{transform:translateX(85px)}}
+@keyframes bubble{to{transform:translateY(-760px) translateX(30px);opacity:0}}
+@keyframes zoom{to{transform:scale(1.12)}}
+@keyframes lane{to{background-position:72px 0}}
+@keyframes swim{from{left:-70px}to{left:105%}}
+@keyframes grow{from{width:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,170,89,.6)}70%,100%{box-shadow:0 0 0 16px rgba(31,170,89,0)}}
+@media(max-width:920px){.btn.menu{display:inline-flex}nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--navy);flex-direction:column;padding:12px 16px}nav.open{display:flex}.logo span{font-size:12px}section{padding:46px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{header,footer,.wa,#toast,#app,.note,.lane{display:none!important}dialog{position:static;box-shadow:none}.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<div id="banner"></div>
+<header><div class="wrap bar" id="head"></div></header>
+<main id="app" aria-live="polite"><div class="spin"></div></main>
+<footer id="foot"></footer>
+<a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+
+<script>
+"use strict";
+/* ========= 1) CONFIG — ضع بيانات Supabase هنا لتشغيل المنصة فعليًا (راجع README) =========
+   publishable/anon key آمن في المتصفح لأن الحماية بـ RLS. لا تضع service_role ولا مفاتيح بوابة الدفع هنا. */
+const CONFIG = { SUPABASE_URL: "", SUPABASE_KEY: "", PAYMENT_FUNCTION: "" };
+const DEMO = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_KEY;
+
+/* ========= 2) helpers ========= */
+const $ = s => document.querySelector(s);
+let lang = "ar"; try { lang = localStorage.getItem("cea_lang") || "ar"; } catch {}
+const t = (ar, en) => lang === "ar" ? ar : en;
+const L = (o, k) => o ? (o[k + "_" + lang] || o[k + "_ar"] || "") : "";
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https:\/\/[^\s"'<>]+$/i.test(u || "") ? u : "";
+const digits = s => String(s ?? "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+const phoneOk = p => /^01[0125]\d{8}$/.test(p);
+const intl = p => "2" + digits(p);
+const uid = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+const cairo = () => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value])); return {date:`${p.year}-${p.month}-${p.day}`, time:`${p.hour}:${p.minute}`}; };
+const addDays = (d, n) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0,10); };
+const dow = d => new Date(d + "T00:00:00Z").getUTCDay();
+const DAYS = () => t("الأحد,الاثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت","Sun,Mon,Tue,Wed,Thu,Fri,Sat").split(",");
+const hm = s => String(s || "").slice(0,5);
+const money = n => Number(n || 0).toLocaleString("en-US") + " " + t("ج.م","EGP");
+const LEVELS = () => ({beginner:t("مبتدئ","Beginner"), intermediate:t("متوسط","Intermediate"), advanced:t("متقدم","Advanced"), competitive:t("بطولات","Competitive")});
+const STATUS = () => ({pending:t("معلّق","Pending"),paid:t("مدفوع","Paid"),cancelled:t("ملغي","Cancelled"),active:t("نشط","Active"),expired:t("منتهي","Expired"),booked:t("محجوز","Booked"),attended:t("حضر","Attended"),absent:t("غائب","Absent")});
+const tag = s => `<span class="tag ${esc(s)}">${esc(STATUS()[s] || s)}</span>`;
+const METHODS = () => ({cash:t("نقدي","Cash"), online:t("أونلاين","Online")});
+function toast(msg, err) { const d = document.createElement("div"); d.textContent = msg; if (err) d.className = "err"; $("#toast").append(d); setTimeout(() => d.remove(), 4200); }
+const ERR = {
+  AUTH:["يجب تسجيل الدخول","Please sign in"], FORBIDDEN:["ليست لديك صلاحية","Not allowed"], INVALID:["البيانات غير صحيحة","Invalid data"],
+  EMAIL_USED:["البريد مسجل بالفعل","Email already registered"], BAD_LOGIN:["البريد أو كلمة المرور غير صحيحة","Wrong email or password"],
+  SUB_INACTIVE:["الاشتراك غير نشط أو التاريخ خارج مدته","Subscription inactive or date outside it"], NO_SESSIONS:["لا توجد حصص متاحة في الاشتراك","No sessions left"],
+  SLOT:["هذا الموعد غير متاح","Time slot unavailable"], FULL:["اكتمل عدد هذه الحصة","This session is full"], DOUBLE:["لديك حجز في نفس الوقت","You already have a booking at that time"],
+  PENDING_EXISTS:["لديك طلب اشتراك مماثل بانتظار الدفع","A matching order is already awaiting payment"], IN_USE:["لا يمكن الحذف لارتباطه ببيانات أخرى. ألغِ تفعيله بدلًا من ذلك","In use: deactivate it instead"],
+  FUTURE:["لا يمكن تسجيل حضور حصة لم يحن موعدها","Session is in the future"]
+};
+const errText = e => { const m = String(e?.message || e); const k = Object.keys(ERR).find(k => new RegExp("\\b" + k + "\\b").test(m)); if (k) return t(...ERR[k]); if (/already registered/i.test(m)) return t(...ERR.EMAIL_USED); if (/invalid login/i.test(m)) return t(...ERR.BAD_LOGIN); if (/foreign key/i.test(m)) return t(...ERR.IN_USE); return t("حدث خطأ: ","Error: ") + m; };
+const fail = k => { throw new Error(k); };
+
+/* ========= 3) seed (بيانات أولية قابلة للتعديل من لوحة الإدارة) ========= */
+const TABLES = ["branches","programs","packages","coaches","slots","testimonials","profiles","subscriptions","bookings","payments","notifications","messages"];
+function seed() {
+  const b = [["التجمع الخامس","Fifth Settlement","القاهرة","Cairo"],["كلية التربية الرياضية - فيصل","Faculty of Physical Education, Faisal","الجيزة","Giza"],["مصر الجديدة","Heliopolis","القاهرة","Cairo"],["نبروه","Nabrouh","الدقهلية","Dakahlia"],["المنصورة","Mansoura","الدقهلية","Dakahlia"],["بلقاس","Belqas","الدقهلية","Dakahlia"]]
+    .map((x,i)=>({id:"b"+i,name_ar:x[0],name_en:x[1],address_ar:x[0]+"، "+x[2],address_en:x[1]+", "+x[3],phone:"01060147698",map_url:"",active:true}));
+  const pr = [["🐬","سباحة الأطفال","Kids lessons","أمان وثقة في الماء من خلال اللعب المنظم","Water safety and confidence through guided play"],["🏊","سباحة الكبار","Adult lessons","ابدأ في أي عمر بخطوات مريحة","Start at any age, at a comfortable pace"],["🌊","كورس المبتدئين","Beginner course","الطفو والتنفس وحركة الرجلين","Floating, breathing and kicking"],["⚡","تدريب متقدم","Advanced training","تحسين التكنيك للسباحات الأربع","Refine all four strokes"],["⭐","تدريب خاص","Private lessons","مدرب واحد وخطة على مقاسك","One coach, a plan built for you"],["🏆","فرق البطولات","Competitive team","لياقة وسرعة وبدايات ودورانات","Fitness, speed, starts and turns"]]
+    .map((x,i)=>({id:"p"+i,icon:x[0],name_ar:x[1],name_en:x[2],desc_ar:x[3],desc_en:x[4],active:true}));
+  const pk = [["اشتراك شهري","Monthly",8,30,800],["باقة 8 حصص","8 sessions",8,45,900],["باقة 12 حصة","12 sessions",12,60,1250],["تدريب VIP خاص","Private VIP",8,45,2500]]
+    .map((x,i)=>({id:"k"+i,name_ar:x[0],name_en:x[1],sessions:x[2],days:x[3],price:x[4],desc_ar:"",desc_en:"",active:true}));
+  const slots = [];
+  b.forEach((br,i)=>pr.forEach((p,j)=>[j%5===4?6:j%5, (j+3)%7].forEach((w,n)=>slots.push({id:`s${i}-${j}-${n}`,branch_id:br.id,program_id:p.id,coach_id:null,weekday:w,start_time:`${15+((i+j)%6)}:00`,capacity:p.id==="p4"?1:10,active:true}))));
+  const content = {sample:true, hero_ar:"تعلم السباحة من البداية حتى الاحتراف", hero_en:"Learn to swim, from first splash to pro",
+    lead_ar:"برامج للأطفال والكبار بفروعنا في القاهرة والجيزة والدقهلية. اختر فرعك واحجز موعدك أونلاين.", lead_en:"Programs for kids and adults in Cairo, Giza and Dakahlia. Pick a branch and book online.",
+    about_ar:"أكاديمية كابتن عماد متخصصة في تعليم السباحة والتدريب الرياضي، من أول خطوة في الماء حتى الإعداد للبطولات.", about_en:"Captain Emad Academy teaches swimming and sports training, from the first step in the water to competition.",
+    quals_ar:"", quals_en:"", phone:"01060147698", whatsapp:"01060147698", hero_image:"", video_url:"", gallery:"", facebook:"", instagram:"", tiktok:"", youtube:"", absent_consumes:true};
+  return {branches:b,programs:pr,packages:pk,coaches:[],slots,testimonials:[],profiles:[{id:"admin",email:"admin@demo.local",full_name:"Demo Admin",role:"admin",active:true,password:"demo1234"}],subscriptions:[],bookings:[],payments:[],notifications:[],messages:[],content};
+}
+
+/* ========= 4) data layer: نفس الواجهة للوضع التجريبي و Supabase ========= */
+let S = null, me = null, load = [], sb = null;
+
+const demo = {
+  db:null, session:null,
+  async init() { try { this.db = JSON.parse(localStorage.getItem("cea_db")); this.session = localStorage.getItem("cea_uid"); } catch {} if (!this.db) this.db = seed(); },
+  persist() { try { localStorage.setItem("cea_db", JSON.stringify(this.db)); localStorage.setItem("cea_uid", this.session || ""); } catch {} },
+  user() { return this.db.profiles.find(p => p.id === this.session) || null; },
+  async load() {
+    const d = this.db, u = this.user(), admin = u?.role === "admin";
+    const myCoach = d.coaches.find(c => c.user_id === u?.id);
+    const out = structuredClone(d);
+    if (!admin) {
+      const mine = x => x.user_id === u?.id;
+      const coached = b => myCoach && d.slots.find(s => s.id === b.slot_id)?.coach_id === myCoach.id;
+      out.bookings = out.bookings.filter(b => mine(b) || coached(b));
+      for (const k of ["subscriptions","payments","notifications"]) out[k] = out[k].filter(mine);
+      out.profiles = out.profiles.filter(p => p.id === u?.id || out.bookings.some(b => b.user_id === p.id));
+      out.messages = [];
+    }
+    out.profiles.forEach(p => delete p.password);
+    const counts = {}; d.bookings.filter(b => b.status !== "cancelled").forEach(b => counts[b.slot_id + "|" + b.date] = (counts[b.slot_id + "|" + b.date] || 0) + 1);
+    return {state:out, me: u ? out.profiles.find(p => p.id === u.id) : null, load:counts};
+  },
+  async signUp(email, password, meta) {
+    if (this.db.profiles.some(p => p.email === email)) fail("EMAIL_USED");
+    const id = uid(); this.db.profiles.push({...meta, id, email, password, role:"customer", active:true, created_at:cairo().date});
+    this.session = id; this.persist(); return true;
+  },
+  async signIn(email, password) { const p = this.db.profiles.find(p => p.email === email && p.password === password); if (!p) fail("BAD_LOGIN"); this.session = p.id; this.persist(); },
+  async signOut() { this.session = null; this.persist(); },
+  async save(table, row) {
+    if (table === "content") this.db.content = row;
+    else if (table === "messages") this.db.messages.push({...row, id:uid(), created_at:cairo().date});
+    else { const i = this.db[table].findIndex(x => x.id === row.id); if (i < 0) this.db[table].push({...row, id:uid()}); else Object.assign(this.db[table][i], row); }
+    this.persist();
+  },
+  async remove(table, id) {
+    const col = {branches:"branch_id",programs:"program_id",packages:"package_id",coaches:"coach_id",slots:"slot_id"}[table];
+    if (col && TABLES.some(k => this.db[k].some(x => x[col] === id))) fail("IN_USE");
+    this.db[table] = this.db[table].filter(x => x.id !== id); this.persist();
+  },
+  async rpc(name, a) {
+    const d = this.db, u = this.user(); if (!u || u.active === false) fail("AUTH");
+    const admin = u.role === "admin", today = cairo().date, now = cairo();
+    const note = (user_id, ar, en) => d.notifications.push({id:uid(), user_id, text_ar:ar, text_en:en, read:false, created_at:today});
+    if (name === "subscribe") {
+      const target = a.p_user || u.id; if (target !== u.id && !admin) fail("FORBIDDEN");
+      const k = d.packages.find(x => x.id === a.p_package && x.active);
+      if (!k || !d.branches.some(x=>x.id===a.p_branch&&x.active) || !d.programs.some(x=>x.id===a.p_program&&x.active) || !["cash","online"].includes(a.p_method)) fail("INVALID");
+      if (d.subscriptions.some(s => s.user_id===target && s.package_id===k.id && s.branch_id===a.p_branch && s.program_id===a.p_program && s.status==="pending")) fail("PENDING_EXISTS");
+      const s = {id:uid(), user_id:target, package_id:k.id, branch_id:a.p_branch, program_id:a.p_program, total:k.sessions, remaining:k.sessions, days:k.days, status:"pending", start_date:null, end_date:null, created_at:today};
+      const p = {id:uid(), user_id:target, subscription_id:s.id, amount:k.price, method:a.p_method, status:"pending", receipt_no:d.payments.length + 1001, created_at:today, paid_at:null};
+      d.subscriptions.push(s); d.payments.push(p); note(target,"تم تسجيل طلب الاشتراك وهو بانتظار الدفع","Subscription order created, awaiting payment");
+      this.persist(); return p.id;
+    }
+    if (name === "set_payment") {
+      if (!admin) fail("FORBIDDEN");
+      const p = d.payments.find(x => x.id === a.p_id), s = d.subscriptions.find(x => x.id === p?.subscription_id);
+      if (!p || !s || p.status === "cancelled" || p.status === a.p_status || !["paid","cancelled"].includes(a.p_status)) fail("INVALID");
+      p.status = a.p_status;
+      if (a.p_status === "paid") { p.paid_at = today; Object.assign(s, {status:"active", start_date:today, end_date:addDays(today, s.days - 1)}); note(p.user_id,"تم تأكيد الدفع وتفعيل اشتراكك","Payment confirmed, subscription active"); }
+      else { s.status = "cancelled"; d.bookings.filter(b => b.subscription_id === s.id && b.status === "booked").forEach(b => b.status = "cancelled"); note(p.user_id,"تم إلغاء طلب الدفع","Payment was cancelled"); }
+    }
+    if (name === "book_session") {
+      const s = d.subscriptions.find(x => x.id === a.p_sub), slot = d.slots.find(x => x.id === a.p_slot);
+      if (!s || (s.user_id !== u.id && !admin)) fail("FORBIDDEN");
+      if (s.status !== "active" || a.p_date < s.start_date || a.p_date > s.end_date) fail("SUB_INACTIVE");
+      if (!slot?.active || slot.branch_id !== s.branch_id || slot.program_id !== s.program_id || dow(a.p_date) !== +slot.weekday || a.p_date < today || (a.p_date === today && hm(slot.start_time) <= now.time)) fail("SLOT");
+      const live = d.bookings.filter(b => b.status !== "cancelled");
+      if (live.some(b => b.user_id === s.user_id && b.date === a.p_date && hm(b.start_time) === hm(slot.start_time))) fail("DOUBLE");
+      if (live.filter(b => b.slot_id === slot.id && b.date === a.p_date).length >= +slot.capacity) fail("FULL");
+      if (live.filter(b => b.subscription_id === s.id && b.status === "booked").length >= s.remaining) fail("NO_SESSIONS");
+      d.bookings.push({id:uid(), user_id:s.user_id, subscription_id:s.id, slot_id:slot.id, date:a.p_date, start_time:slot.start_time, status:"booked"});
+      note(s.user_id, `تأكيد الحجز: ${a.p_date} الساعة ${hm(slot.start_time)}`, `Booking confirmed: ${a.p_date} at ${hm(slot.start_time)}`);
+    }
+    if (name === "cancel_booking") {
+      const b = d.bookings.find(x => x.id === a.p_id); if (!b || (b.user_id !== u.id && !admin)) fail("FORBIDDEN");
+      if (b.status !== "booked" || (!admin && (b.date < today || (b.date === today && hm(b.start_time) <= now.time)))) fail("INVALID");
+      b.status = "cancelled";
+    }
+    if (name === "mark_attendance") {
+      const b = d.bookings.find(x => x.id === a.p_id), coach = d.coaches.find(c => c.user_id === u.id);
+      if (!b || (!admin && !(coach && d.slots.find(s => s.id === b.slot_id)?.coach_id === coach.id))) fail("FORBIDDEN");
+      if (b.status === "cancelled" || !["attended","absent","booked"].includes(a.p_status)) fail("INVALID");
+      if (b.date > today) fail("FUTURE");
+      const s = d.subscriptions.find(x => x.id === b.subscription_id);
+      const was = !!b.consumed, will = a.p_status === "attended" || (a.p_status === "absent" && d.content.absent_consumes);
+      if (!was && will && s.remaining < 1) fail("NO_SESSIONS");
+      s.remaining += (was ? 1 : 0) - (will ? 1 : 0); b.consumed = will; b.status = a.p_status;
+    }
+    this.persist();
+  }
+};
+
+const live = {
+  async init() {
+    await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"; s.onload = ok; s.onerror = () => no(new Error("supabase-js")); document.head.append(s); });
+    sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+  },
+  async all(table) { let rows = [], from = 0; for (;;) { const {data, error} = await sb.from(table).select("*").order("id").range(from, from + 999); if (error) throw error; rows = rows.concat(data); if (data.length < 1000) return rows; from += 1000; } },
+  async load() {
+    const {data:{session}} = await sb.auth.getSession();
+    const open = ["branches","programs","packages","coaches","slots","testimonials"];
+    const names = session ? TABLES : open;
+    const got = await Promise.all(names.map(n => this.all(n)));
+    const state = Object.fromEntries(TABLES.map(n => [n, []])); names.forEach((n,i) => state[n] = got[i]);
+    const c = await sb.from("content").select("data").eq("id",1).maybeSingle(); if (c.error) throw c.error;
+    state.content = {...seed().content, ...(c.data?.data || {})};
+    const l = await sb.rpc("slot_load"); if (l.error) throw l.error;
+    const counts = Object.fromEntries(l.data.map(r => [r.slot_id + "|" + r.date, r.booked]));
+    return {state, me: state.profiles.find(p => p.id === session?.user.id) || null, load:counts};
+  },
+  async signUp(email, password, meta) { const {data, error} = await sb.auth.signUp({email, password, options:{data:meta, emailRedirectTo:location.href.split("#")[0]}}); if (error) throw error; return !!data.session; },
+  async signIn(email, password) { const {error} = await sb.auth.signInWithPassword({email, password}); if (error) throw error; },
+  async signOut() { await sb.auth.signOut(); },
+  async save(table, row) {
+    let q;
+    if (table === "content") q = sb.from("content").upsert({id:1, data:row});
+    else if (table === "messages") q = sb.from("messages").insert(row);
+    else { const {id, ...rest} = row; for (const k in rest) if (rest[k] === "") rest[k] = ["coach_id","branch_id","program_id","user_id"].includes(k) ? null : "";
+      q = id ? sb.from(table).update(rest).eq("id", id) : sb.from(table).insert(rest); }
+    const {error} = await q; if (error) throw error;
+  },
+  async remove(table, id) { const {error} = await sb.from(table).delete().eq("id", id); if (error) throw error; },
+  async rpc(name, args) { const {data, error} = await sb.rpc(name, args); if (error) throw error; return data; }
+};
+const api = DEMO ? demo : live;
+async function refresh() { const r = await api.load(); S = r.state; me = r.me; load = r.load; }
+async function act(fn, okMsg, btn) {
+  if (btn) btn.disabled = true;
+  try { const out = await fn(); await refresh(); render(); if (okMsg) toast(okMsg); return out ?? true; }
+  catch (e) { console.error(e); toast(errText(e), true); return false; }
+  finally { if (btn) btn.disabled = false; }
+}
+
+/* ========= 5) components ========= */
+const by = (k, id) => S[k].find(x => x.id === id);
+const nameOf = (k, id) => L(by(k, id), "name") || "—";
+const userName = id => by("profiles", id)?.full_name || "—";
+const on = k => S[k].filter(x => x.active !== false);
+const LOGO = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0aa7d9"/><circle cx="31" cy="15" r="4" fill="#fff"/><path d="M10 25l11-9 8 9" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 31q6-5 12 0t12 0 12 0M10 38q5-4 10 0t10 0 9 0" stroke="#06172e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const table = (heads, rows) => rows.length ? `<div class="tbl"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<div class="empty">${t("لا توجد بيانات بعد","Nothing here yet")}</div>`;
+const stat = (v, label) => `<div class="card stat"><b>${v}</b>${label}</div>`;
+const sec = (title, sub, body, cls="") => `<section class="${cls}"><div class="wrap">${title?`<h2 class="title reveal">${title}</h2>`:""}${sub?`<p class="sub reveal">${sub}</p>`:""}${body}</div></section>`;
+const opts = (list, val, label, value = x => x.id) => list.map(x => `<option value="${esc(value(x))}" ${String(value(x))===String(val)?"selected":""}>${esc(label(x))}</option>`).join("");
+const field = (label, name, attrs = "", value = "") => `<label class="f">${label}<input name="${name}" ${attrs} value="${esc(value)}"></label>`;
+const select = (label, name, html, attrs="") => `<label class="f">${label}<select name="${name}" ${attrs}>${html}</select></label>`;
+const sampleNote = () => S.content.sample ? `<p class="tag pending">${t("الأسعار والمواعيد أمثلة أولية، تأكد منها معنا قبل الدفع","Prices and times are samples, please confirm before paying")}</p>` : "";
+const programCards = () => `<div class="grid">${on("programs").map(p=>`<article class="card reveal"><div class="ico">${esc(p.icon)}</div><h3>${esc(L(p,"name"))}</h3><p>${esc(L(p,"desc"))}</p><p style="margin-top:14px"><a class="btn sm" href="#/book?program=${p.id}">${t("احجز هذا البرنامج","Book this program")}</a></p></article>`).join("")}</div>`;
+const packageCards = () => `${sampleNote()}<div class="grid" style="margin-top:14px">${on("packages").map(k=>`<article class="card reveal"><h3>${esc(L(k,"name"))}</h3><div class="price">${money(k.price)}</div><p>${k.sessions} ${t("حصص","sessions")}، ${t("صالحة","valid")} ${k.days} ${t("يوم","days")}</p><p>${esc(L(k,"desc"))}</p><p style="margin-top:14px"><a class="btn" href="#/checkout?pack=${k.id}">${t("اشترك الآن","Subscribe")}</a></p></article>`).join("")}</div>`;
+const scheduleOf = bid => { const list = on("slots").filter(s => s.branch_id === bid).sort((a,b)=>a.weekday-b.weekday || String(a.start_time).localeCompare(b.start_time));
+  return list.length ? list.map(s=>`<div class="slot"><span>${DAYS()[s.weekday]} ${hm(s.start_time)}</span><span>${esc(nameOf("programs",s.program_id))}</span></div>`).join("") : `<p>${t("المواعيد تعلن قريبًا","Schedule coming soon")}</p>`; };
+const branchCards = full => `<div class="grid">${on("branches").map(b=>`<article class="card reveal"><h3>📍 ${esc(L(b,"name"))}</h3><p>${esc(L(b,"address"))}</p><p><a href="tel:${esc(b.phone)}" dir="ltr">${esc(b.phone)}</a></p>
+  ${full?`<details style="margin:10px 0"><summary><b>${t("المواعيد المتاحة","Schedule")}</b></summary>${scheduleOf(b.id)}</details>`:""}
+  <p class="cta" style="margin-top:12px;animation:none"><a class="btn sm" href="#/book?branch=${b.id}">${t("احجز هنا","Book here")}</a><a class="btn sm ghost" target="_blank" rel="noopener" href="${safeUrl(b.map_url)||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(b.name_ar+" "+b.address_ar)}">${t("الخريطة","Map")}</a></p></article>`).join("")}</div>`;
+function video() {
+  const u = safeUrl(S.content.video_url), yt = u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+  if (yt) return `<div class="pool reveal"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="intro" allow="fullscreen; encrypted-media" loading="lazy"></iframe></div>`;
+  if (u) return `<div class="pool reveal"><video src="${esc(u)}" controls preload="metadata"></video></div>`;
+  return `<div class="pool reveal" aria-hidden="true"><i style="top:33%"></i><i style="top:66%"></i><b style="top:6%">🏊</b><b style="top:40%;animation-duration:9s;animation-delay:-3s">🏊</b><b style="top:72%;animation-duration:5.5s;animation-delay:-1s">🏊</b></div>`;
+}
+const gallery = () => { const g = (S.content.gallery||"").split(/\s+/).map(safeUrl).filter(Boolean); return g.length ? `<div class="grid">${g.map(u=>`<img class="reveal" src="${esc(u)}" alt="${t("من تدريبات الأكاديمية","Academy training")}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px">`).join("")}</div>` : ""; };
+
+/* ========= 6) public pages ========= */
+const P = {};
+P.home = () => {
+  const c = S.content, img = safeUrl(c.hero_image);
+  const words = L(c,"hero").split(" ").map((w,i)=>`<span style="animation-delay:${i*.12}s">${esc(w)}</span>`).join(" ");
+  const bubbles = Array.from({length:14},(_,i)=>`<i class="bubble" style="left:${(i*71)%100}%;width:${8+(i%5)*5}px;height:${8+(i%5)*5}px;animation-duration:${7+(i%6)*2}s;animation-delay:${-i*1.3}s"></i>`).join("");
+  return `<div class="hero">${img?`<div class="photo" style="background-image:url('${esc(img)}')"></div>`:""}<canvas id="water" aria-hidden="true"></canvas>${bubbles}
+  <div class="wrap"><h1>${words}</h1><p>${esc(L(c,"lead"))}</p><div class="cta"><a class="btn" href="#/packages">${t("اشترك الآن","Subscribe now")}</a><a class="btn ghost" href="#/book">${t("احجز حصتك","Book a session")}</a></div></div>
+  <svg class="waves" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true"><defs><path id="w" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs><use href="#w" x="48" fill="rgba(243,248,251,.5)"/><use href="#w" x="48" y="4" fill="rgba(126,227,245,.4)"/><use href="#w" x="48" y="7" fill="#f3f8fb"/></svg></div><div class="lane"></div>`
+  + sec(t("تعرّف على الأكاديمية","Meet the academy"), L(c,"about"), video())
+  + sec(t("برامج التدريب","Training programs"), t("ستة مسارات تناسب العمر والمستوى","Six tracks for every age and level"), programCards())
+  + sec(t("لماذا كابتن عماد؟","Why Captain Emad?"), "", `<div class="grid">${[["🛟",t("الأمان أولًا","Safety first"),t("تدرّج واضح يبدأ بالثقة في الماء","A clear progression that starts with confidence")],["📅",t("حجز أونلاين","Online booking"),t("اختر الفرع والموعد من موبايلك","Choose branch and time from your phone")],["📈",t("متابعة حضورك","Attendance tracking"),t("اعرف حصصك المتبقية في أي وقت","See your remaining sessions anytime")],["📍",t("ستة فروع","Six branches"),t("القاهرة والجيزة والدقهلية","Cairo, Giza and Dakahlia")]].map(x=>`<div class="card reveal"><div class="ico">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}</div>`, "dark-sec")
+  + sec(t("الباقات","Packages"), "", packageCards())
+  + sec(t("آراء العملاء","What members say"), "", S.testimonials.filter(x=>x.active!==false).length ? `<div class="grid">${on("testimonials").map(x=>`<blockquote class="card reveal"><p>${esc(x.text)}</p><h3 style="margin-top:10px">${esc(x.name)}</h3></blockquote>`).join("")}</div>` : `<div class="empty reveal">${t("جرّبت التدريب معنا؟ شاركنا رأيك على واتساب","Trained with us? Tell us on WhatsApp")}<br><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${intl(c.whatsapp)}">${t("أرسل رأيك","Send feedback")}</a></div>`)
+  + sec(t("فروعنا","Our branches"), "", branchCards(false));
+};
+P.programs = () => sec(t("برامج التدريب","Training programs"), "", programCards());
+P.packages = () => sec(t("باقات الاشتراك","Subscription packages"), t("ادفع نقدًا في الفرع","Pay cash at the branch") + (CONFIG.PAYMENT_FUNCTION?t(" أو أونلاين"," or online"):""), packageCards());
+P.branches = () => sec(t("الفروع والمواعيد","Branches and schedules"), "", branchCards(true));
+P.about = () => { const c = S.content, q = L(c,"quals").split("\n").filter(Boolean);
+  return sec(t("عن كابتن عماد","About Captain Emad"), L(c,"about"), video())
+  + (q.length ? sec(t("المؤهلات والإنجازات","Qualifications and achievements"), "", `<div class="grid">${q.map(x=>`<div class="card reveal">🏅 ${esc(x)}</div>`).join("")}</div>`) : "")
+  + (on("coaches").length ? sec(t("فريق التدريب","Coaches"), "", `<div class="grid">${on("coaches").map(k=>`<div class="card reveal"><h3>${esc(k.name)}</h3><p>${esc(k.bio)}</p></div>`).join("")}</div>`) : "")
+  + (gallery() ? sec(t("من داخل الأكاديمية","Inside the academy"), "", gallery()) : ""); };
+P.contact = () => { const c = S.content;
+  return sec(t("تواصل معنا","Contact us"), "", `<div class="grid"><div class="card"><h3>${t("اتصل أو راسلنا","Call or message")}</h3><p class="cta" style="animation:none"><a class="btn" href="tel:${esc(c.phone)}">📞 <span dir="ltr">${esc(c.phone)}</span></a><a class="btn ok" target="_blank" rel="noopener" href="https://wa.me/${intl(c.whatsapp)}">WhatsApp</a></p><p style="margin-top:14px">${socials() || ""}</p></div>
+  <form class="card" data-form="contact"><div class="fields">${field(t("الاسم","Name"),"name","required minlength=2 maxlength=80")}${field(t("رقم الهاتف","Phone"),"phone","required inputmode=tel dir=ltr")}<label class="f wide">${t("رسالتك","Message")}<textarea name="body" required minlength="5" maxlength="1000" rows="4"></textarea></label></div><button class="btn">${DEMO?t("إرسال عبر واتساب","Send via WhatsApp"):t("إرسال","Send")}</button></form></div>`); };
+const socials = () => [["facebook","Facebook"],["instagram","Instagram"],["tiktok","TikTok"],["youtube","YouTube"]].filter(([k])=>safeUrl(S.content[k])).map(([k,n])=>`<a class="btn sm ghost" target="_blank" rel="noopener" href="${esc(S.content[k])}">${n}</a> `).join("");
+
+/* ========= 7) auth ========= */
+const profileFields = (u = {}) => field(t("الاسم الكامل","Full name"),"full_name","required minlength=3 maxlength=80 autocomplete=name",u.full_name)
+  + field(t("رقم الهاتف","Phone"),"phone","required inputmode=tel dir=ltr maxlength=11 placeholder=01xxxxxxxxx",u.phone)
+  + field(t("رقم واتساب","WhatsApp"),"whatsapp","required inputmode=tel dir=ltr maxlength=11 placeholder=01xxxxxxxxx",u.whatsapp)
+  + field(t("تاريخ الميلاد","Date of birth"),"dob",`type=date required min=1920-01-01 max=${cairo().date}`,u.dob)
+  + select(t("الفرع","Branch"),"branch_id",opts(on("branches"),u.branch_id,b=>L(b,"name")),"required")
+  + select(t("مستوى السباحة","Swimming level"),"level",opts(Object.keys(LEVELS()),u.level,k=>LEVELS()[k],k=>k),"required")
+  + select(t("البرنامج التدريبي","Program"),"program_id",opts(on("programs"),u.program_id,p=>L(p,"name")),"required");
+P.register = () => me ? P.dashboard() : sec(t("إنشاء حساب","Create account"), t("لولي الأمر: سجّل ببيانات المتدرب ورقم تواصلك","Parents: enter the swimmer's details with your contact numbers"),
+  `<form class="card" data-form="register"><div class="fields">${profileFields()}${field(t("البريد الإلكتروني","Email"),"email","type=email required autocomplete=email dir=ltr")}${field(t("كلمة المرور (8 أحرف على الأقل)","Password (8+ characters)"),"password","type=password required minlength=8 autocomplete=new-password")}</div><button class="btn">${t("إنشاء الحساب","Create account")}</button> <a href="#/login">${t("لدي حساب","I have an account")}</a></form>`);
+P.login = () => me ? P.dashboard() : sec(t("تسجيل الدخول","Sign in"), "", `<form class="card" data-form="login" style="max-width:420px"><div class="fields">${field(t("البريد الإلكتروني","Email"),"email","type=email required dir=ltr")}${field(t("كلمة المرور","Password"),"password","type=password required")}</div><button class="btn">${t("دخول","Sign in")}</button> <a href="#/register">${t("حساب جديد","New account")}</a>
+  ${DEMO?`<p class="tag pending" style="margin-top:14px">${t("دخول الإدارة التجريبي","Demo admin")}: <bdi>admin@demo.local / demo1234</bdi></p>`:`<p style="margin-top:12px"><button type="button" class="btn sm ghost" data-act="reset">${t("نسيت كلمة المرور","Forgot password")}</button></p>`}</form>`);
+const needLogin = () => sec(t("سجّل الدخول أولًا","Please sign in"), t("تحتاج إلى حساب لإتمام الاشتراك أو الحجز","You need an account to subscribe or book"), `<a class="btn" href="#/register">${t("إنشاء حساب","Create account")}</a> <a class="btn ghost" href="#/login">${t("دخول","Sign in")}</a>`);
+
+/* ========= 8) checkout + booking ========= */
+let q = new URLSearchParams();
+P.checkout = () => {
+  if (!me) return needLogin();
+  return sec(t("إتمام الاشتراك","Checkout"), "", `${sampleNote()}<form class="card" data-form="checkout" style="margin-top:12px"><div class="fields">
+  ${select(t("الباقة","Package"),"p_package",opts(on("packages"),q.get("pack"),k=>`${L(k,"name")} — ${money(k.price)}`))}
+  ${select(t("الفرع","Branch"),"p_branch",opts(on("branches"),q.get("branch")||me.branch_id,b=>L(b,"name")))}
+  ${select(t("البرنامج","Program"),"p_program",opts(on("programs"),q.get("program")||me.program_id,p=>L(p,"name")))}
+  ${select(t("طريقة الدفع","Payment method"),"p_method",`<option value="cash">${METHODS().cash}</option>${CONFIG.PAYMENT_FUNCTION?`<option value="online">${METHODS().online}</option>`:""}`)}
+  </div><button class="btn">${t("تأكيد الاشتراك","Confirm")}</button></form>`);
+};
+const subState = s => s.status === "active" && (s.end_date < cairo().date || s.remaining < 1) ? "expired" : s.status;
+let pick = {};
+P.book = () => {
+  if (!me) return needLogin();
+  const branch = pick.branch || q.get("branch") || me.branch_id || on("branches")[0]?.id;
+  const program = pick.program || q.get("program") || me.program_id || on("programs")[0]?.id;
+  const subs = S.subscriptions.filter(s => s.user_id === me.id && subState(s) === "active" && s.branch_id === branch && s.program_id === program);
+  const sub = subs.find(s => s.id === pick.sub) || subs[0];
+  const now = cairo(), days = [];
+  if (sub) for (let i = 0; i < 28; i++) {
+    const d = addDays(now.date, i); if (d < sub.start_date || d > sub.end_date) continue;
+    const list = on("slots").filter(s => s.branch_id === branch && s.program_id === program && +s.weekday === dow(d) && (d > now.date || hm(s.start_time) > now.time));
+    if (list.length) days.push(`<div class="card"><h3>${DAYS()[dow(d)]} <bdi>${d}</bdi></h3>${list.map(s => {
+      const free = s.capacity - (load[s.id+"|"+d] || 0), mine = S.bookings.some(b => b.user_id===me.id && b.slot_id===s.id && b.date===d && b.status!=="cancelled");
+      return `<div class="slot"><span><bdi>${hm(s.start_time)}</bdi> <small>${t("متاح","free")} ${Math.max(0,free)}</small></span>${mine?tag("booked"):free>0?`<button class="btn sm" data-act="book" data-slot="${s.id}" data-date="${d}" data-sub="${sub.id}">${t("احجز","Book")}</button>`:`<span class="tag cancelled">${t("مكتمل","Full")}</span>`}</div>`; }).join("")}</div>`);
+  }
+  return sec(t("احجز حصتك","Book a session"), "", `<div class="fields">
+  ${select("1. "+t("الفرع","Branch"),"branch",opts(on("branches"),branch,b=>L(b,"name")),"data-pick")}
+  ${select("2. "+t("البرنامج","Program"),"program",opts(on("programs"),program,p=>L(p,"name")),"data-pick")}
+  ${subs.length?select("3. "+t("الاشتراك","Subscription"),"sub",opts(subs,sub.id,s=>`${nameOf("packages",s.package_id)} (${s.remaining} ${t("متبقية","left")})`),"data-pick"):""}</div>
+  ${!sub ? `<div class="empty">${t("لا يوجد اشتراك نشط لهذا الفرع والبرنامج. إن كان طلبك معلقًا فسيتفعل بعد تأكيد الدفع.","No active subscription for this branch and program. Pending orders activate once payment is confirmed.")}<br><a class="btn" href="#/checkout?branch=${branch}&program=${program}">${t("اشترك الآن","Subscribe")}</a></div>` : days.length ? `<div class="grid">${days.join("")}</div>` : `<div class="empty">${t("لا توجد مواعيد متاحة خلال مدة اشتراكك","No available times within your subscription")}</div>`}`);
+};
+
+/* ========= 9) customer dashboard ========= */
+const tabs = (base, list, cur) => `<div class="tabs">${list.map(([k,n])=>`<a class="${k===cur?"on":""}" href="#/${base}/${k}">${n}</a>`).join("")}</div>`;
+const newest = (a,b) => String(b.date||b.created_at).localeCompare(String(a.date||a.created_at));
+function bookingRows(list, staff) {
+  const today = cairo().date;
+  return table([t("التاريخ","Date"),t("الوقت","Time"),...(staff?[t("العميل","Customer"),t("الفرع","Branch")]:[t("الفرع","Branch")]),t("الحالة","Status"),""], list.map(b => {
+    const slot = by("slots", b.slot_id), who = staff ? [esc(userName(b.user_id))] : [];
+    let a = "";
+    if (staff && b.status !== "cancelled" && b.date <= today) a += `<button class="btn sm ok" data-act="attend" data-id="${b.id}" data-s="attended">${t("حضر","Present")}</button> <button class="btn sm bad" data-act="attend" data-id="${b.id}" data-s="absent">${t("غاب","Absent")}</button> `;
+    if (b.status === "booked" && (b.date >= today) && (!staff || me.role === "admin")) a += `<button class="btn sm ghost" data-act="cancel" data-id="${b.id}">${t("إلغاء","Cancel")}</button>`;
+    return [`<bdi>${b.date}</bdi>`, hm(b.start_time), ...who, esc(nameOf("branches", slot?.branch_id)), tag(b.status), a];
+  }));
+}
+function payRows(list, admin) {
+  return table([t("رقم","No."), ...(admin?[t("العميل","Customer")]:[]), t("المبلغ","Amount"), t("الطريقة","Method"), t("التاريخ","Date"), t("الحالة","Status"), ""], list.map(p => [p.receipt_no, ...(admin?[esc(userName(p.user_id))]:[]), money(p.amount), METHODS()[p.method], `<bdi>${String(p.created_at).slice(0,10)}</bdi>`, tag(p.status),
+    `${p.status==="paid"?`<button class="btn sm" data-act="receipt" data-id="${p.id}">${t("إيصال","Receipt")}</button> `:""}${admin&&p.status==="pending"?`<button class="btn sm ok" data-act="pay" data-id="${p.id}" data-s="paid">${t("تأكيد الدفع","Mark paid")}</button> `:""}${admin&&p.status!=="cancelled"?`<button class="btn sm bad" data-act="pay" data-id="${p.id}" data-s="cancelled">${t("إلغاء","Cancel")}</button>`:""}${!admin&&p.status==="pending"&&p.method==="online"&&CONFIG.PAYMENT_FUNCTION?`<button class="btn sm" data-act="online" data-id="${p.id}">${t("ادفع الآن","Pay now")}</button>`:""}`]));
+}
+P.dashboard = (tab = "home") => {
+  if (!me) return needLogin();
+  const mine = k => S[k].filter(x => x.user_id === me.id).sort(newest);
+  const subs = mine("subscriptions"), activeSubs = subs.filter(s=>subState(s)==="active"), books = mine("bookings"), notes = mine("notifications"), coach = S.coaches.find(c => c.user_id === me.id);
+  const list = [["home",t("اشتراكاتي","Subscriptions")],["calendar",t("حجوزاتي","My bookings")],["attendance",t("سجل الحضور","Attendance")],["payments",t("المدفوعات","Payments")],["notifications",t("الإشعارات","Notifications")+(notes.some(n=>!n.read)?" ●":"")],["profile",t("ملفي","Profile")]];
+  if (me.role === "coach" || coach) list.push(["coach",t("حضور المتدربين","My trainees")]);
+  let body = "";
+  if (tab === "home") body = `<div class="grid">${stat(activeSubs.length, t("اشتراك نشط","Active"))}${stat(activeSubs.reduce((n,s)=>n+s.remaining,0), t("حصة متبقية","Sessions left"))}${stat(books.filter(b=>b.status==="booked"&&b.date>=cairo().date).length, t("حجز قادم","Upcoming"))}</div><br>
+    ${subs.length?`<div class="grid">${subs.map(s=>`<div class="card"><h3>${esc(nameOf("packages",s.package_id))} ${tag(subState(s))}</h3><p>${esc(nameOf("branches",s.branch_id))} — ${esc(nameOf("programs",s.program_id))}</p><div class="meter"><i style="width:${s.remaining/s.total*100}%"></i></div><p>${s.remaining} / ${s.total} ${t("حصة متبقية","left")}</p>${s.end_date?`<p>${t("ينتهي","Ends")}: <bdi>${s.end_date}</bdi></p>`:""}<p style="margin-top:10px">${subState(s)==="active"?`<a class="btn sm" href="#/book?branch=${s.branch_id}&program=${s.program_id}">${t("احجز","Book")}</a> `:""}<a class="btn sm ghost" href="#/checkout?pack=${s.package_id}&branch=${s.branch_id}&program=${s.program_id}">${t("تجديد","Renew")}</a></p></div>`).join("")}</div>`:`<div class="empty">${t("لا توجد اشتراكات","No subscriptions")}<br><a class="btn" href="#/packages">${t("اختر باقتك","Choose a package")}</a></div>`}`;
+  if (tab === "calendar") body = `<p><a class="btn" href="#/book">${t("حجز جديد","New booking")}</a></p><br>` + bookingRows(books.filter(b=>b.date>=cairo().date).reverse());
+  if (tab === "attendance") body = bookingRows(books.filter(b=>b.status==="attended"||b.status==="absent"));
+  if (tab === "payments") body = payRows(mine("payments"));
+  if (tab === "notifications") body = notes.length ? notes.map(n=>`<div class="card" style="margin-bottom:10px;${n.read?"opacity:.65":""}">${esc(L(n,"text"))} <small><bdi>${String(n.created_at).slice(0,10)}</bdi></small> ${n.read?"":`<button class="btn sm ghost" data-act="read" data-id="${n.id}">${t("تمت القراءة","Mark read")}</button>`}</div>`).join("") : `<div class="empty">${t("لا توجد إشعارات","No notifications")}</div>`;
+  if (tab === "profile") body = `<form class="card" data-form="profile"><p><bdi>${esc(me.email)}</bdi></p><div class="fields">${profileFields(me)}</div><button class="btn">${t("حفظ","Save")}</button></form>`;
+  if (tab === "coach") body = bookingRows(S.bookings.filter(b => by("slots",b.slot_id)?.coach_id === coach?.id && b.status !== "cancelled").sort(newest), true);
+  return sec(`${t("أهلًا","Hello")} ${esc(me.full_name)}`, "", tabs("dashboard", list, tab) + body);
+};
+
+/* ========= 10) admin ========= */
+const both = (k, ar, en, type="text") => [[k+"_ar", ar+" (عربي)", type], [k+"_en", en+" (English)", type]];
+const ENTITIES = {
+  branches: () => [...both("name","اسم الفرع","Name"), ...both("address","العنوان","Address"), ["phone",t("الهاتف","Phone")], ["map_url",t("رابط الخريطة (https)","Map link"),"optional"], ["active",t("مفعّل","Active"),"check"]],
+  programs: () => [["icon",t("رمز","Icon")], ...both("name","اسم البرنامج","Name"), ...both("desc","الوصف","Description"), ["active",t("مفعّل","Active"),"check"]],
+  packages: () => [...both("name","اسم الباقة","Name"), ["price",t("السعر","Price"),"number"], ["sessions",t("عدد الحصص","Sessions"),"number"], ["days",t("الصلاحية بالأيام","Valid days"),"number"], ...both("desc","التفاصيل","Details","optional"), ["active",t("مفعّل","Active"),"check"]],
+  coaches: () => [["name",t("اسم المدرب","Name")], ["bio",t("نبذة ومؤهلات","Bio"),"optional"], ["user_id",t("حساب دخول المدرب","Login account"),"user"], ["active",t("مفعّل","Active"),"check"]],
+  slots: () => [["branch_id",t("الفرع","Branch"),"branches"], ["program_id",t("البرنامج","Program"),"programs"], ["coach_id",t("المدرب","Coach"),"coaches"], ["weekday",t("اليوم","Day"),"day"], ["start_time",t("الساعة","Time"),"time"], ["capacity",t("السعة","Capacity"),"number"], ["active",t("مفعّل","Active"),"check"]],
+  testimonials: () => [["name",t("اسم العميل","Customer name")], ["text",t("رأيه (بعد موافقته)","Quote (with consent)")], ["active",t("ظاهر","Visible"),"check"]]
+};
+const show = (v, type, k) => type === "check" ? (v ? "✅" : "—") : type === "day" ? DAYS()[v] : ["branches","programs","coaches"].includes(type) ? esc(type==="coaches" ? by("coaches",v)?.name || "—" : nameOf(type,v)) : type === "user" ? esc(v ? userName(v) : "—") : k === "start_time" ? hm(v) : esc(v);
+const pager = {page:0, q:""};
+function control([k, label, type="text"], row) {
+  const v = row[k] ?? "";
+  if (type === "check") return `<label class="f">${label}<input type="checkbox" name="${k}" style="width:24px;height:24px" ${row.id ? (v?"checked":"") : "checked"}></label>`;
+  if (type === "day") return select(label,k,opts([0,1,2,3,4,5,6],v,d=>DAYS()[d],d=>d));
+  if (type === "branches" || type === "programs") return select(label,k,opts(S[type],v,x=>L(x,"name")),"required");
+  if (type === "coaches") return select(label,k,`<option value="">—</option>`+opts(S.coaches,v,x=>x.name));
+  if (type === "user") return select(label,k,`<option value="">—</option>`+opts(S.profiles.filter(p=>p.role!=="admin"),v,x=>`${x.full_name} (${x.email})`));
+  return field(label,k,`type=${type==="optional"?"text":type} ${type==="optional"?"":"required"} ${type==="number"?"min=0":""} maxlength=300`, k==="start_time"?hm(v):v);
+}
+const ADMIN_TABS = () => [["stats",t("الإحصائيات","Overview")],["customers",t("العملاء","Customers")],["subscriptions",t("الاشتراكات","Subscriptions")],["attendance",t("الحضور","Attendance")],["payments",t("المدفوعات","Payments")],["reports",t("التقارير","Reports")],["packages",t("الباقات","Packages")],["slots",t("المواعيد","Schedules")],["branches",t("الفروع","Branches")],["programs",t("البرامج","Programs")],["coaches",t("المدربون","Coaches")],["testimonials",t("الآراء","Testimonials")],["messages",t("الرسائل","Messages")],["content",t("محتوى الموقع","Content")]];
+const bars = obj => { const max = Math.max(1, ...Object.values(obj)); return Object.keys(obj).length ? `<div class="card">${Object.entries(obj).map(([k,v])=>`<div>${esc(k)} <b>${v.toLocaleString("en-US")}</b><div class="meter"><i style="width:${v/max*100}%"></i></div></div>`).join("")}</div>` : `<div class="empty">${t("لا توجد بيانات بعد","Nothing yet")}</div>`; };
+const sum = (list, key, val = () => 1) => list.reduce((o,x) => (o[key(x)] = (o[key(x)]||0) + val(x), o), {});
+let range = {from:"", to:""}, attDate = "";
+const paidInRange = () => S.payments.filter(p => p.status === "paid" && (!range.from || String(p.paid_at).slice(0,10) >= range.from) && (!range.to || String(p.paid_at).slice(0,10) <= range.to));
+P.admin = (tab = "stats") => {
+  if (me?.role !== "admin") return sec(t("هذه الصفحة للإدارة فقط","Admins only"), "", `<a class="btn" href="#/login">${t("دخول","Sign in")}</a>`);
+  const customers = S.profiles.filter(p => p.role !== "admin");
+  let body = "";
+  if (tab === "stats") body = `<div class="grid">${stat(customers.length,t("عميل","Customers"))}${stat(S.subscriptions.filter(s=>subState(s)==="active").length,t("اشتراك نشط","Active subscriptions"))}${stat(money(S.payments.filter(p=>p.status==="paid").reduce((n,p)=>n+ +p.amount,0)),t("إجمالي المحصّل","Collected"))}${stat(S.payments.filter(p=>p.status==="pending").length,t("دفعة معلقة","Pending payments"))}</div><br><h3>${t("العملاء حسب الفرع","Customers by branch")}</h3>${bars(sum(customers,c=>nameOf("branches",c.branch_id)))}<br><h3>${t("حسب المستوى","By level")}</h3>${bars(sum(customers,c=>LEVELS()[c.level]||"—"))}`;
+  if (tab === "customers") {
+    const list = customers.filter(c => (c.full_name+c.phone+c.email).toLowerCase().includes(pager.q.toLowerCase())), pages = Math.max(1,Math.ceil(list.length/20)); pager.page = Math.min(pager.page,pages-1);
+    body = `<form data-form="search" class="cta" style="margin-bottom:14px;animation:none"><input name="q" style="max-width:320px" placeholder="${t("ابحث بالاسم أو الهاتف","Search name or phone")}" value="${esc(pager.q)}"><button class="btn">${t("بحث","Search")}</button></form>`
+    + table([t("الاسم","Name"),t("الهاتف","Phone"),t("البريد","Email"),t("الفرع","Branch"),t("الدور","Role"),t("الحالة","Status"),""], list.slice(pager.page*20,pager.page*20+20).map(c=>[esc(c.full_name),`<bdi>${esc(c.phone)}</bdi>`,esc(c.email),esc(nameOf("branches",c.branch_id)),c.role==="coach"?t("مدرب","Coach"):t("عميل","Customer"),c.active===false?t("موقوف","Blocked"):t("مفعّل","Active"),`<button class="btn sm" data-act="customer" data-id="${c.id}">${t("تعديل","Edit")}</button> ${phoneOk(c.whatsapp)?`<a class="btn sm ok" target="_blank" rel="noopener" href="https://wa.me/${intl(c.whatsapp)}">WhatsApp</a>`:""}`]))
+    + (pages>1?`<button class="btn sm ghost" data-act="page" data-n="-1">‹</button> ${pager.page+1}/${pages} <button class="btn sm ghost" data-act="page" data-n="1">›</button>`:"");
+  }
+  if (tab === "subscriptions") body = `<form class="card" data-form="checkout"><h3>${t("اشتراك لعميل من الفرع","Subscribe a walk-in customer")}</h3><div class="fields">${select(t("العميل","Customer"),"p_user",opts(customers,"",c=>`${c.full_name} - ${c.phone}`),"required")}${select(t("الباقة","Package"),"p_package",opts(on("packages"),"",k=>L(k,"name")))}${select(t("الفرع","Branch"),"p_branch",opts(on("branches"),"",k=>L(k,"name")))}${select(t("البرنامج","Program"),"p_program",opts(on("programs"),"",k=>L(k,"name")))}<input type="hidden" name="p_method" value="cash"></div><button class="btn">${t("إضافة","Add")}</button></form><br>`
+    + table([t("العميل","Customer"),t("الباقة","Package"),t("الفرع","Branch"),t("المتبقي","Left"),t("ينتهي","Ends"),t("الحالة","Status"),""], [...S.subscriptions].sort(newest).map(s=>[esc(userName(s.user_id)),esc(nameOf("packages",s.package_id)),esc(nameOf("branches",s.branch_id)),`${s.remaining}/${s.total}`,s.end_date||"—",tag(subState(s)),`<button class="btn sm" data-act="editsub" data-id="${s.id}">${t("تعديل","Edit")}</button>${subState(s)==="active"?` <button class="btn sm ghost" data-act="adminbook" data-id="${s.id}">${t("حجز له","Book")}</button>`:""}`]));
+  if (tab === "attendance") { attDate = attDate || cairo().date; body = `<input type="date" data-att style="max-width:220px;margin-bottom:14px" value="${attDate}">` + bookingRows(S.bookings.filter(b=>b.date===attDate&&b.status!=="cancelled"), true); }
+  if (tab === "payments") body = payRows([...S.payments].sort(newest), true);
+  if (tab === "reports") { const paid = paidInRange(), total = paid.reduce((n,p)=>n+ +p.amount,0);
+    body = `<form data-form="range" class="fields">${field(t("من","From"),"from","type=date",range.from)}${field(t("إلى","To"),"to","type=date",range.to)}<button class="btn" style="align-self:end">${t("عرض","Apply")}</button></form><div class="grid">${stat(money(total),t("الإيراد المحصّل","Revenue"))}${stat(paid.length,t("عملية مدفوعة","Paid"))}</div><br><h3>${t("شهريًا","Monthly")}</h3>${bars(sum(paid,p=>String(p.paid_at).slice(0,7),p=>+p.amount))}<br><h3>${t("حسب الفرع","By branch")}</h3>${bars(sum(paid,p=>nameOf("branches",by("subscriptions",p.subscription_id)?.branch_id),p=>+p.amount))}<br><button class="btn" data-act="csv">${t("تنزيل CSV","Download CSV")}</button>`; }
+  if (ENTITIES[tab]) { const f = ENTITIES[tab](), cols = f.filter(([k]) => !k.endsWith(lang==="ar"?"_en":"_ar") && !k.startsWith("desc"));
+    body = `<p><button class="btn" data-act="edit" data-t="${tab}">+ ${t("إضافة","Add")}</button></p><br>` + table([...cols.map(c=>c[1]),""], S[tab].map(r=>[...cols.map(([k,,ty])=>show(r[k],ty,k)), `<button class="btn sm" data-act="edit" data-t="${tab}" data-id="${r.id}">${t("تعديل","Edit")}</button> <button class="btn sm bad" data-act="del" data-t="${tab}" data-id="${r.id}">${t("حذف","Delete")}</button>`])); }
+  if (tab === "messages") body = table([t("التاريخ","Date"),t("الاسم","Name"),t("الهاتف","Phone"),t("الرسالة","Message"),""], [...S.messages].sort(newest).map(m=>[String(m.created_at).slice(0,10),esc(m.name),`<a href="tel:${esc(m.phone)}">${esc(m.phone)}</a>`,`<div style="white-space:normal;min-width:240px">${esc(m.body)}</div>`,`<button class="btn sm bad" data-act="del" data-t="messages" data-id="${m.id}">${t("حذف","Delete")}</button>`]));
+  if (tab === "content") { const c = S.content, area = (k,l) => `<label class="f wide">${l}<textarea name="${k}" rows="3" maxlength="3000">${esc(c[k])}</textarea></label>`;
+    body = `<form class="card" data-form="content"><div class="fields">${area("hero_ar","العنوان الرئيسي (عربي)")}${area("hero_en","Headline (English)")}${area("lead_ar","الوصف تحت العنوان (عربي)")}${area("lead_en","Intro (English)")}${area("about_ar","عن الأكاديمية (عربي)")}${area("about_en","About (English)")}${area("quals_ar","المؤهلات والإنجازات، سطر لكل واحد (عربي)")}${area("quals_en","Qualifications, one per line")}${area("gallery",t("روابط الصور https، رابط في كل سطر","Photo URLs, one per line"))}${field(t("رابط صورة الخلفية","Hero image URL"),"hero_image","type=url",c.hero_image)}${field(t("رابط فيديو التعريف (YouTube أو MP4)","Intro video URL"),"video_url","type=url",c.video_url)}${field(t("الهاتف","Phone"),"phone","required",c.phone)}${field("WhatsApp","whatsapp","required",c.whatsapp)}${["facebook","instagram","tiktok","youtube"].map(k=>field(k,k,"type=url",c[k])).join("")}
+    ${[["sample",t("إظهار تنبيه أن الأسعار تجريبية","Show sample-price notice")],["absent_consumes",t("الغياب يخصم حصة","Absence uses a session")]].map(([k,l])=>`<label class="f">${l}<input type="checkbox" name="${k}" style="width:24px;height:24px" ${c[k]?"checked":""}></label>`).join("")}</div><button class="btn">${t("حفظ","Save")}</button></form>`; }
+  return sec(t("لوحة الإدارة","Admin dashboard"), "", tabs("admin", ADMIN_TABS(), tab) + body);
+};
+
+/* ========= 11) shell + router ========= */
+function shell() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  const route = location.hash.split(/[/?]/)[1] || "home", c = S.content;
+  const links = [["home",t("الرئيسية","Home")],["programs",t("البرامج","Programs")],["packages",t("الباقات","Packages")],["branches",t("الفروع","Branches")],["about",t("من نحن","About")],["book",t("احجز","Book")],["contact",t("تواصل","Contact")]];
+  if (me) { links.push(["dashboard",t("حسابي","My account")]); if (me.role === "admin") links.push(["admin",t("الإدارة","Admin")]); } else links.push(["login",t("دخول","Sign in")],["register",t("تسجيل","Register")]);
+  $("#head").innerHTML = `<a class="logo" href="#/home">${LOGO}<span>CAPTAIN EMAD ACADEMY</span></a><button class="btn sm ghost menu" data-act="menu" aria-label="menu">☰</button><nav>${links.map(([k,n])=>`<a href="#/${k}" class="${k===route?"on":""}">${n}</a>`).join("")}${me?`<a href="#" data-act="logout">${t("خروج","Sign out")}</a>`:""}</nav><button class="btn sm" data-act="lang">${lang==="ar"?"EN":"ع"}</button>`;
+  $("#foot").innerHTML = `<div class="wrap grid"><div><h3>CAPTAIN EMAD ACADEMY</h3><p>${t("تعليم السباحة والتدريب الرياضي","Swimming education and sports training")}</p><p>${socials()}</p></div><div><h3>${t("روابط","Links")}</h3>${links.slice(1,5).map(([k,n])=>`<a href="#/${k}">${n}</a>`).join("")}</div><div><h3>${t("الفروع","Branches")}</h3>${on("branches").map(b=>`<a href="#/branches">${esc(L(b,"name"))}</a>`).join("")}</div><div><h3>${t("تواصل","Contact")}</h3><a href="tel:${esc(c.phone)}" dir="ltr">${esc(c.phone)}</a><a target="_blank" rel="noopener" href="https://wa.me/${intl(c.whatsapp)}">WhatsApp</a></div></div><p class="wrap" style="margin-top:26px">© ${cairo().date.slice(0,4)} CAPTAIN EMAD ACADEMY</p>`;
+  $("#wa").href = "https://wa.me/" + intl(c.whatsapp);
+  $("#banner").innerHTML = DEMO ? `<div class="note">${t("نسخة تجريبية: البيانات تُحفظ في هذا المتصفح فقط. اربط Supabase قبل استقبال عملاء حقيقيين.","Demo mode: data stays in this browser only. Connect Supabase before taking real customers.")}</div>` : "";
+}
+let io, lastHash = null, raf;
+function water() {
+  cancelAnimationFrame(raf); const cv = $("#water"); if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const g = cv.getContext("2d"); let n = 0;
+  const draw = () => { if (!cv.isConnected) return; const w = cv.width = cv.clientWidth / 2, h = cv.height = cv.clientHeight / 2; g.strokeStyle = "rgba(126,227,245,.35)"; g.lineWidth = 1.3; n += .012;
+    for (let y = 0; y < h + 30; y += 26) { g.beginPath(); for (let x = 0; x <= w; x += 8) g.lineTo(x, y + Math.sin(x*.03 + n*2 + y) * 7 + Math.sin(x*.011 - n*3 + y*.05) * 9); g.stroke(); }
+    raf = requestAnimationFrame(draw); };
+  draw();
+}
+function render() {
+  const [path, query] = (location.hash.slice(2) || "home").split("?"), [page, sub] = path.split("/");
+  q = new URLSearchParams(query || ""); const changed = location.hash !== lastHash; lastHash = location.hash; if (changed) pick = {};
+  shell();
+  const app = $("#app"), y = scrollY;
+  app.innerHTML = `<div class="${changed?"page":""}">${(Object.hasOwn(P,page)?P[page]:P.home)(sub)}</div>`;
+  scrollTo({top: changed ? 0 : y, behavior:"instant"});
+  io?.disconnect(); io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.08});
+  app.querySelectorAll(".reveal").forEach(el => changed ? io.observe(el) : el.classList.add("in"));
+  water();
+}
+
+/* ========= 12) events ========= */
+function dialog(html) { const d = $("#dlg"); d.innerHTML = html; d.showModal(); }
+const closeBtn = () => `<button type="button" class="btn ghost" data-act="close">${t("إغلاق","Close")}</button>`;
+function checkPhones(o) { for (const k of ["phone","whatsapp"]) if (k in o) { o[k] = digits(o[k]); if (!phoneOk(o[k])) { toast(t("اكتب رقم موبايل مصري صحيح من 11 رقمًا","Enter a valid 11-digit Egyptian mobile"), true); return false; } } return true; }
+async function payOnline(id) {
+  const {data, error} = await sb.functions.invoke(CONFIG.PAYMENT_FUNCTION, {body:{payment_id:id}});
+  if (error || !safeUrl(data?.url)) return toast(t("تعذر فتح بوابة الدفع","Could not open the payment page"), true);
+  location.href = data.url;
+}
+document.addEventListener("submit", async e => {
+  const f = e.target.closest("[data-form]"); if (!f) return; e.preventDefault();
+  const kind = f.dataset.form, o = Object.fromEntries(new FormData(f)), btn = f.querySelector("button:not([type=button])");
+  for (const k in o) if (k !== "password") o[k] = o[k].trim();
+  if (o.full_name !== undefined && o.full_name.length < 3) return toast(t("اكتب الاسم كاملًا","Enter your full name"), true);
+  if (kind === "register") {
+    if (!checkPhones(o)) return; const {email, password, ...meta} = o; let session;
+    const ok = await act(async () => { session = await api.signUp(email.toLowerCase(), password, meta); }, "", btn);
+    if (ok) { if (session) { toast(t("تم إنشاء حسابك","Account created")); location.hash = "#/dashboard"; } else { toast(t("افتح بريدك لتأكيد الحساب ثم سجّل الدخول","Check your email to confirm, then sign in")); location.hash = "#/login"; } }
+  }
+  if (kind === "login" && await act(() => api.signIn(o.email.toLowerCase(), o.password), t("أهلًا بك","Welcome"), btn)) location.hash = me?.role === "admin" ? "#/admin" : "#/dashboard";
+  if (kind === "profile" && checkPhones(o)) act(() => api.save("profiles", {...o, id:me.id}), t("تم الحفظ","Saved"), btn);
+  if (kind === "checkout") {
+    if (!o.p_package || !o.p_branch || !o.p_program) return toast(t(...ERR.INVALID), true);
+    let pid; const ok = await act(async () => { pid = await api.rpc("subscribe", o); }, t("تم تسجيل الطلب. يتفعل بعد تأكيد الدفع","Order placed. It activates once payment is confirmed"), btn);
+    if (ok && !o.p_user) { if (o.p_method === "online") payOnline(pid); else location.hash = "#/dashboard/payments"; }
+  }
+  if (kind === "contact") {
+    if (!checkPhones(o)) return;
+    if (DEMO) return void window.open(`https://wa.me/${intl(S.content.whatsapp)}?text=${encodeURIComponent(`${o.name} - ${o.phone}\n${o.body}`)}`, "_blank", "noopener");
+    if (await act(() => api.save("messages", o), t("وصلتنا رسالتك","Message sent"), btn)) $('[data-form="contact"]')?.reset();
+  }
+  if (kind === "search") { pager.q = o.q; pager.page = 0; render(); }
+  if (kind === "range") { range = o; render(); }
+  if (kind === "content") {
+    o.sample = !!o.sample; o.absent_consumes = !!o.absent_consumes; if (!checkPhones(o)) return;
+    act(() => api.save("content", {...S.content, ...o}), t("تم تحديث الموقع","Site updated"), btn);
+  }
+  if (kind === "entity") {
+    const name = f.dataset.t; for (const [k,,type] of ENTITIES[name]()) { if (type === "check") o[k] = !!o[k]; if (type === "number" || type === "day") o[k] = Number(o[k]); }
+    if (o.phone !== undefined && !/^\+?\d{7,15}$/.test(o.phone = digits(o.phone))) return toast(t("رقم الهاتف غير صحيح","Invalid phone"), true);
+    if ((name === "slots" && o.capacity < 1) || (name === "packages" && (o.sessions < 1 || o.days < 1))) return toast(t(...ERR.INVALID), true);
+    if (name === "coaches" && !o.user_id) o.user_id = null; if (name === "slots" && !o.coach_id) o.coach_id = null;
+    if (await act(() => api.save(name, {...o, ...(f.dataset.id ? {id:f.dataset.id} : {})}), t("تم الحفظ","Saved"), btn)) $("#dlg").close();
+  }
+  if (kind === "customer") { if (!checkPhones(o)) return; if (await act(() => api.save("profiles", {...o, id:f.dataset.id, active:!!o.active}), t("تم الحفظ","Saved"), btn)) $("#dlg").close(); }
+  if (kind === "sub") {
+    const s = by("subscriptions", f.dataset.id), remaining = Number(o.remaining);
+    if (!Number.isInteger(remaining) || remaining < 0 || remaining > s.total) return toast(t(...ERR.INVALID), true);
+    if (await act(() => api.save("subscriptions", {id:s.id, remaining, ...(o.end_date ? {end_date:o.end_date} : {})}), t("تم الحفظ","Saved"), btn)) $("#dlg").close();
+  }
+  if (kind === "adminbook") { const [slot, date] = o.when.split("|"); if (await act(() => api.rpc("book_session", {p_slot:slot, p_date:date, p_sub:f.dataset.id}), t("تم الحجز","Booked"), btn)) $("#dlg").close(); }
+});
+document.addEventListener("click", async e => {
+  if (e.target.closest("nav a")) $("#head nav").classList.remove("open");
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const {act:a, id, t:tb, s, n} = b.dataset, sure = () => confirm(t("هل أنت متأكد؟","Are you sure?"));
+  if (a === "menu") $("#head nav").classList.toggle("open");
+  if (a === "lang") { lang = lang === "ar" ? "en" : "ar"; try { localStorage.setItem("cea_lang", lang); } catch {} render(); }
+  if (a === "logout") { e.preventDefault(); await act(() => api.signOut()); location.hash = "#/home"; }
+  if (a === "close") $("#dlg").close();
+  if (a === "reset") { const email = b.closest("form").email.value.trim(); if (!email) return toast(t("اكتب بريدك أولًا","Enter your email first"), true); const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo:location.href.split("#")[0]}); toast(error ? errText(error) : t("أرسلنا رابط الاستعادة","Reset link sent"), !!error); }
+  if (a === "book") act(() => api.rpc("book_session", {p_slot:b.dataset.slot, p_date:b.dataset.date, p_sub:b.dataset.sub}), t("تم تأكيد حجزك ✅","Booking confirmed ✅"), b);
+  if (a === "cancel" && sure()) act(() => api.rpc("cancel_booking", {p_id:id}), t("تم الإلغاء","Cancelled"), b);
+  if (a === "attend") act(() => api.rpc("mark_attendance", {p_id:id, p_status:s}), t("تم تسجيل الحضور","Saved"), b);
+  if (a === "pay" && sure()) act(() => api.rpc("set_payment", {p_id:id, p_status:s}), t("تم تحديث الدفع","Payment updated"), b);
+  if (a === "online") payOnline(id);
+  if (a === "read") act(() => api.save("notifications", {id, read:true}), "", b);
+  if (a === "page") { pager.page = Math.max(0, pager.page + Number(n)); render(); }
+  if (a === "del" && sure()) act(() => api.remove(tb, id), t("تم الحذف","Deleted"), b);
+  if (a === "edit") { const row = id ? by(tb, id) : {}; dialog(`<form data-form="entity" data-t="${tb}" data-id="${id||""}"><div class="fields">${ENTITIES[tb]().map(f=>control(f,row)).join("")}</div><button class="btn">${t("حفظ","Save")}</button> ${closeBtn()}</form>`); }
+  if (a === "customer") { const c = by("profiles", id); dialog(`<form data-form="customer" data-id="${id}"><div class="fields">${profileFields(c)}${select(t("الدور","Role"),"role",opts(["customer","coach"],c.role,r=>r==="coach"?t("مدرب","Coach"):t("عميل","Customer"),r=>r))}<label class="f">${t("الحساب مفعّل","Active")}<input type="checkbox" name="active" style="width:24px;height:24px" ${c.active!==false?"checked":""}></label></div><button class="btn">${t("حفظ","Save")}</button> ${closeBtn()}</form>`); }
+  if (a === "editsub") { const x = by("subscriptions", id); dialog(`<form data-form="sub" data-id="${id}"><div class="fields">${field(t("الحصص المتبقية","Remaining"),"remaining",`type=number min=0 max=${x.total} required`,x.remaining)}${field(t("تاريخ الانتهاء","End date"),"end_date","type=date",x.end_date||"")}</div><button class="btn">${t("حفظ","Save")}</button> ${closeBtn()}</form>`); }
+  if (a === "adminbook") { const x = by("subscriptions", id), now = cairo(), list = [];
+    for (let i=0;i<28;i++) { const d = addDays(now.date,i); if (d > x.end_date) break; on("slots").filter(k=>k.branch_id===x.branch_id&&k.program_id===x.program_id&&+k.weekday===dow(d)&&(i||hm(k.start_time)>now.time)).forEach(k=>list.push({v:k.id+"|"+d, n:`${DAYS()[dow(d)]} ${d} ${hm(k.start_time)}`})); }
+    dialog(`<form data-form="adminbook" data-id="${id}"><div class="fields">${select(t("الموعد","Time"),"when",opts(list,"",k=>k.n,k=>k.v),"required")}</div><button class="btn">${t("احجز","Book")}</button> ${closeBtn()}</form>`); }
+  if (a === "receipt") { const p = by("payments", id), x = by("subscriptions", p.subscription_id); dialog(`<div style="text-align:center">${LOGO.replace("<svg",'<svg width="60" height="60"')}<h2>CAPTAIN EMAD ACADEMY</h2><p>${t("إيصال دفع","Payment receipt")} #${p.receipt_no}</p></div>${table([t("البيان","Item"),t("القيمة","Value")],[[t("العميل","Customer"),esc(userName(p.user_id))],[t("الباقة","Package"),esc(nameOf("packages",x?.package_id))],[t("الفرع","Branch"),esc(nameOf("branches",x?.branch_id))],[t("المبلغ","Amount"),money(p.amount)],[t("الطريقة","Method"),METHODS()[p.method]],[t("تاريخ الدفع","Paid on"),String(p.paid_at).slice(0,10)]])}<p class="noprint"><button class="btn" data-act="print">${t("طباعة","Print")}</button> ${closeBtn()}</p>`); }
+  if (a === "print") print();
+  if (a === "csv") {
+    const cell = v => `"${String(v ?? "").replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g,'""')}"`;
+    const rows = [["receipt","customer","amount","method","paid_at","branch"], ...paidInRange().map(p=>[p.receipt_no,userName(p.user_id),p.amount,p.method,p.paid_at,nameOf("branches",by("subscriptions",p.subscription_id)?.branch_id)])];
+    const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(cell).join(",")).join("\n")],{type:"text/csv"})); link.download = "report.csv"; link.click(); setTimeout(()=>URL.revokeObjectURL(link.href), 1000);
+  }
+});
+document.addEventListener("change", e => {
+  if (e.target.matches("[data-pick]")) { const k = e.target.name; if (!pick.branch) { const sel = document.querySelectorAll("[data-pick]"); pick.branch = sel[0].value; pick.program = sel[1].value; } pick[k] = e.target.value; render(); }
+  if (e.target.matches("[data-att]")) { attDate = e.target.value; render(); }
+});
+addEventListener("hashchange", () => { $("#dlg").close(); if (S) render(); });
+
+(async () => {
+  try { await api.init(); await refresh(); render(); if (!DEMO) sb.auth.onAuthStateChange((ev) => { if (ev === "PASSWORD_RECOVERY") setTimeout(async () => { const p = prompt(t("كلمة المرور الجديدة (8 أحرف على الأقل)","New password (8+ characters)")); if (p && p.length >= 8) { const {error} = await sb.auth.updateUser({password:p}); toast(error ? errText(error) : t("تم تغيير كلمة المرور","Password changed"), !!error); } }, 0); }); }
+  catch (e) { console.error(e); $("#app").innerHTML = `<div class="wrap" style="padding:60px 0"><div class="empty">${t("تعذر تحميل البيانات","Could not load data")}<br>${esc(e.message)}<br><button class="btn" onclick="location.reload()">${t("إعادة المحاولة","Retry")}</button></div></div>`; }
+})();
+</script>
+</body>
+</html>
